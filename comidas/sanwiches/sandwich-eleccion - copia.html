@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sándwich Elección - Mi Negocio</title>
+    <link rel="stylesheet" href="file:///D:/PAGUINA%20MACDONALS/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .product-page { 
+            max-width: 1000px; 
+            margin: 40px auto; 
+            padding: 0 20px; 
+            display: flex; 
+            gap: 40px; 
+            align-items: stretch; 
+        }
+
+        .product-image-container { 
+            flex: 1; 
+            background: #fff; 
+            border-radius: 20px; 
+            padding: 20px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            text-align: center; 
+            position: sticky; 
+            top: 20px;
+            min-height: 400px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-image-container img { 
+            max-width: 100%; 
+            max-height: 500px; 
+            object-fit: contain; 
+            border-radius: 15px; 
+            display: block; 
+        }
+
+        .product-details { 
+            flex: 1; 
+            background: #fff; 
+            border-radius: 20px; 
+            padding: 30px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+
+        .product-details h1 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 800; }
+        .product-details h2 { font-size: 1.2rem; color: #666; margin-bottom: 25px; font-weight: 400; }
+        
+        .extras-list { margin-bottom: 30px; }
+        .extras-list label { display: flex; align-items: center; padding: 12px 15px; background: #f9f9f9; border-radius: 10px; margin-bottom: 10px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; }
+        .extras-list label:hover { background: #f0f0f0; }
+        .extras-list input[type="checkbox"] { margin-right: 15px; width: 20px; height: 20px; accent-color: var(--amarillo); cursor: pointer; }
+        
+        .combo-label { background-color: #fff8e1; border: 2px solid var(--amarillo); }
+        .combo-label:hover { background-color: #ffecb3; }
+
+        .price-display { font-size: 2rem; font-weight: 800; margin: 20px 0; color: var(--texto-oscuro); }
+        .btn-add-cart { width: 100%; background-color: var(--amarillo); color: var(--texto-oscuro); border: none; padding: 15px; font-size: 1.2rem; font-weight: 700; border-radius: 30px; cursor: pointer; transition: background 0.3s, transform 0.2s; }
+        .btn-add-cart:hover { background-color: var(--amarillo-hover); transform: scale(1.02); }
+        .btn-add-cart:disabled { background-color: #ccc; cursor: not-allowed; transform: none; }
+        .aviso-error { color: #E60012; background: #ffe6e6; padding: 15px; border-radius: 10px; margin-top: 15px; font-weight: 600; display: none; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #666; text-decoration: none; font-weight: 600; }
+        .back-link:hover { color: var(--texto-oscuro); }
+
+        /* ESTILO DEL NUEVO ICONO DEL CARRITO */
+        .cart-icon-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #E60012;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @media (max-width: 768px) { 
+            .product-page { flex-direction: column; } 
+            .product-image-container { position: static; width: 100%; min-height: 300px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="file:///D:/PAGUINA%20MACDONALS/index.html"><img src="file:///D:/PAGUINA%20MACDONALS/img/tu-logo.png" alt="Logo Mi Negocio" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <a href="#"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline">Mi Cuenta</a>
+            <a href="#" class="btn-yellow">A DOMICILIO</a>
+            
+            <!-- NUEVO ICONO DEL CARRITO CON CONTADOR -->
+            <a href="file:///D:/PAGUINA%20MACDONALS/carrito.html" title="Ver Carrito" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+
+            <a href="#"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <section class="product-page">
+        <div style="width: 100%; text-align: left; position: absolute; top: 120px; left: 20px;">
+            <a href="../sandwiches.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver a Sándwiches</a>
+        </div>
+
+        <div class="product-image-container">
+            <img src="Sandwich Eleccion.jpg" alt="Sándwich Elección">
+        </div>
+
+        <div class="product-details">
+            <h1>Sándwich Elección</h1>
+            <h2>Personaliza tu sándwich con tus ingredientes favoritos.</h2>
+
+            <div class="extras-list">
+                <h3 style="margin-bottom: 15px;">Elige tus ingredientes:</h3>
+                
+                <label id="label-ham"><input type="checkbox" id="Ham" value="2.40"> Jamón (Ham) <span style="margin-left:auto; color:#666;">2.40€</span></label>
+                <label id="label-cheese"><input type="checkbox" id="Cheese" value="2.40"> Queso (Cheese) <span style="margin-left:auto; color:#666;">2.40€</span></label>
+                
+                <label id="label-combo" class="combo-label" style="display: none;">
+                    <input type="checkbox" id="ComboHC" value="2.40"> <strong>Jamón y Queso</strong> <span style="margin-left:auto; color:#666; font-weight:bold;">2.40€</span>
+                </label>
+
+                <label><input type="checkbox" id="Onion" value="0.20"> Cebolla (Onion) <span style="margin-left:auto; color:#666;">+0.20€</span></label>
+                <label><input type="checkbox" id="Tomato" value="0.20"> Tomate (Tomato) <span style="margin-left:auto; color:#666;">+0.20€</span></label>
+            </div>
+
+            <div class="price-display" id="precioTotal">0.00 €</div>
+
+            <button class="btn-add-cart" id="btnCarrito" onclick="agregarAlCarrito()">Añadir al Carrito</button>
+            
+            <div id="aviso" class="aviso-error"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 Mi Negocio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Función para actualizar el numerito del carrito al cargar la página
+        function actualizarContadorCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            document.getElementById('cart-count').textContent = carrito.length;
+        }
+
+        // Llamamos a la función al cargar
+        document.addEventListener('DOMContentLoaded', actualizarContadorCarrito);
+
+        function calcularPrecio() {
+            let precioTotal = 0;
+
+            const hamCheckbox = document.getElementById("Ham");
+            const cheeseCheckbox = document.getElementById("Cheese");
+            const comboCheckbox = document.getElementById("ComboHC");
+            const onion = document.getElementById("Onion").checked;
+            const tomato = document.getElementById("Tomato").checked;
+
+            if (document.getElementById("label-combo").style.display === "flex" && !comboCheckbox.checked) {
+                document.getElementById("label-ham").style.display = "flex";
+                document.getElementById("label-cheese").style.display = "flex";
+                document.getElementById("label-combo").style.display = "none";
+                hamCheckbox.checked = false;
+                cheeseCheckbox.checked = false;
+            } 
+            else if (hamCheckbox.checked && cheeseCheckbox.checked) {
+                document.getElementById("label-ham").style.display = "none";
+                document.getElementById("label-cheese").style.display = "none";
+                document.getElementById("label-combo").style.display = "flex";
+                comboCheckbox.checked = true;
+            }
+
+            document.querySelectorAll("input[type=checkbox]:checked").forEach(checkbox => {
+                if (checkbox.parentElement.style.display !== "none") {
+                    precioTotal += parseFloat(checkbox.value);
+                }
+            });
+
+            document.getElementById("precioTotal").textContent = precioTotal.toFixed(2) + " €";
+
+            const avisoDiv = document.getElementById("aviso");
+            const btnCarrito = document.getElementById("btnCarrito");
+            const tieneProteina = hamCheckbox.checked || cheeseCheckbox.checked || comboCheckbox.checked;
+
+            if ((onion || tomato) && !tieneProteina) {
+                avisoDiv.style.display = "block";
+                btnCarrito.disabled = true;
+                avisoDiv.textContent = "Has seleccionado solo vegetales (Cebolla/Tomate). Esta combinación no es válida. Por favor, añade Jamón o Queso.";
+            } else {
+                avisoDiv.style.display = "none";
+                btnCarrito.disabled = false;
+            }
+        }
+
+        document.querySelectorAll("input[type=checkbox]").forEach(checkbox => {
+            checkbox.addEventListener('change', calcularPrecio);
+        });
+
+        function agregarAlCarrito() {
+            const precioTotal = document.getElementById("precioTotal").textContent;
+            const precioNumerico = parseFloat(precioTotal.replace(" €", ""));
+            
+            if (isNaN(precioNumerico) || precioNumerico === 0) { 
+                alert("Por favor, selecciona al menos un ingrediente."); 
+                return; 
+            }
+
+            const ingredientesSeleccionados = [];
+            
+            if (document.getElementById("ComboHC").checked) {
+                ingredientesSeleccionados.push("Jamón y Queso");
+            } else {
+                if (document.getElementById("Ham").checked) ingredientesSeleccionados.push("Jamón");
+                if (document.getElementById("Cheese").checked) ingredientesSeleccionados.push("Queso");
+            }
+            if (document.getElementById("Onion").checked) ingredientesSeleccionados.push("Cebolla");
+            if (document.getElementById("Tomato").checked) ingredientesSeleccionados.push("Tomate");
+
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            let producto = {
+                nombre: "Sándwich Elección",
+                extras: ingredientesSeleccionados,
+                precioTotal: precioNumerico
+            };
+
+            carrito.push(producto);
+            localStorage.setItem('Carrito', JSON.stringify(carrito));
+
+            // Actualizamos el contador visualmente
+            actualizarContadorCarrito();
+
+            const btn = document.getElementById("btnCarrito");
+            const textoOriginal = btn.textContent;
+            btn.textContent = "¡Añadido!";
+            btn.style.backgroundColor = "#4CAF50";
+            btn.style.color = "white";
+            
+            setTimeout(() => {
+                btn.textContent = textoOriginal;
+                btn.style.backgroundColor = "var(--amarillo)";
+                btn.style.color = "var(--texto-oscuro)";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

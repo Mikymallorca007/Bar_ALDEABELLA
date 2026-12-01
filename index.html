@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Carta - Mi Negocio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Estilo para el contador del carrito en el header */
+        .cart-icon-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #E60012;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / BARRA DE NAVEGACIÓN -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html"><img src="img/tu-logo.png" alt="Logo Mi Negocio" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <a href="#"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline">Mi Cuenta</a>
+            <a href="#" class="btn-yellow">A DOMICILIO</a>
+            
+            <!-- ICONO DEL CARRITO CON CONTADOR -->
+            <a href="carrito.html" title="Ver Carrito" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+            
+            <a href="#"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN HERO (Portada principal) -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Nuestra carta</h1>
+        </div>
+        <div class="hero-image">
+            <img src="img/producto-estrella.png" alt="Producto Estrella">
+        </div>
+        <div class="floating-icon">
+            <i class="fa-solid fa-star"></i>
+        </div>
+    </section>
+
+    <!-- SECCIÓN EXPLORA EL MENÚ -->
+    <section class="menu-section">
+        <h2>Explora el Menú de Mi Negocio</h2>
+        <p class="subtitle">Descubre opciones irresistibles, desde nuestra carta de platos fuertes hasta postres.</p>
+
+        <div class="search-bar">
+            <input type="text" placeholder="¿Qué te apetece comer hoy?">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div class="categories-grid">
+            <div class="category-card">
+                <img src="img/cat-ofertas.png" alt="Ofertas">
+                <h3>Ofertas</h3>
+            </div>
+            <div class="category-card">
+                <img src="img/cat-novedades.png" alt="Novedades">
+                <h3>Novedades</h3>
+            </div>
+            <div class="category-card">
+                <img src="img/cat-hamburguesas.png" alt="Platos Fuertes">
+                <h3>Platos Fuertes</h3>
+            </div>
+            <div class="category-card">
+                <img src="img/cat-complementos.png" alt="Complementos">
+                <h3>Complementos</h3>
+            </div>
+            
+            <!-- SÁNDWICHES (ENLACE A LA CATEGORÍA) -->
+            <a href="comidas/sandwiches.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="Categorias/cat-sandwiches.jpeg" alt="Sándwiches">
+                    <h3>Sándwiches</h3>
+                </div>
+            </a>
+
+            <div class="category-card">
+                <img src="img/cat-menu.png" alt="Menús">
+                <h3>Menús</h3>
+            </div>
+            <div class="category-card">
+                <img src="img/cat-postres.png" alt="Postres">
+                <h3>Postres</h3>
+            </div>
+            <div class="category-card">
+                <img src="img/cat-cafe.png" alt="Cafetería">
+                <h3>Cafetería</h3>
+            </div>
+            <div class="category-card">
+                <img src="img/cat-ensaladas.png" alt="Ensaladas">
+                <h3>Ensaladas</h3>
+            </div>
+            <div class="category-card">
+                <img src="img/cat-bebidas.png" alt="Bebidas">
+                <h3>Bebidas</h3>
+            </div>
+            <div class="category-card">
+                <img src="img/cat-especial.png" alt="Sin Gluten">
+                <h3>Opciones Especiales</h3>
+            </div>
+            <div class="category-card">
+                <img src="img/cat-packs.png" alt="Packs">
+                <h3>Packs para compartir</h3>
+            </div>
+        </div>
+
+        <div class="info-links">
+            <a href="#">Ver alérgenos ></a>
+            <p>Productos para consumo inmediato. Consulta las condiciones de tu local.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PROMOCIÓN -->
+    <section class="promo-section">
+        <div class="promo-container">
+            <div class="promo-image">
+                <img src="img/promo-app.png" alt="Promoción de Bienvenida">
+            </div>
+            <div class="promo-text">
+                <h2>Tu oferta de bienvenida te espera...</h2>
+                <p>Al igual que muchas otras, ¡sólo en nuestra App!</p>
+                <a href="#" class="btn-yellow">ÚNETE A MI NEGOCIO</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h2>Mi Negocio</h2>
+                <p>Síguenos y estate al tanto de todo</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-location">
+                <h3>Encuentra tu restaurante</h3>
+                <img src="img/local.png" alt="Nuestro Local">
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-links">
+                <a href="#">Productos y servicios</a>
+                <a href="#">Nuestra carta</a>
+                <a href="#">Ofertas</a>
+                <a href="#">Sobre nosotros</a>
+            </div>
+            <p>© 2026 Mi Negocio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT PARA ACTUALIZAR EL CONTADOR -->
+    <script>
+        function actualizarContadorCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            document.getElementById('cart-count').textContent = carrito.length;
+        }
+        document.addEventListener('DOMContentLoaded', actualizarContadorCarrito);
+    </script>
+</body>
+</html>
