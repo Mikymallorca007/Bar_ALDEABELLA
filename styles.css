@@ -102,6 +102,26 @@ body {
     overflow: hidden; /* Corta cualquier desbordamiento interno */
 }
 
+.menu-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Óvalo alargado detrás de todas las tarjetas */
+.menu-section::before {
+    content: '';
+    position: absolute;
+    top: 150px;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(88vw, 760px);
+    background-color: var(--amarillo);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
 .menu-section h2 {
     font-size: 2.5rem;
     font-weight: 800;
@@ -135,20 +155,6 @@ body {
     top: 50%;
     transform: translateY(-50%);
     color: #888;
-}
-
-/* Fondo amarillo gigante - CORREGIDO PARA MÓVIL */
-.categories-grid::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0; /* Cambiado de -10% a 0 */
-    width: 100%; /* Cambiado de 120% a 100% */
-    height: 300px;
-    background-color: var(--amarillo);
-    border-radius: 50% / 100% 100% 0 0;
-    z-index: -1;
-    transform: translateY(-20%);
 }
 
 /* Cuadrícula de categorías */

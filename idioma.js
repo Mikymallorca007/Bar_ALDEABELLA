@@ -40,29 +40,29 @@ const TRADUCCIONES = {
         sand_chicken: "Sándwich de Pollo",
         sand_tuna: "Sándwich de Atún",
         sand_bacon: "Sándwich de Bacon",
-        sand_choice: "Elección",
+        sand_yorkqueso: "York/Queso",
         sand_bacon_toast: "Tostadas de Bacon",
 
-        // comidas/sanwiches/sandwich-eleccion.html
-        choice_page_title: "Elección - Mi Negocio",
-        choice_back: "Volver a Sándwiches",
-        choice_img_alt: "Elección",
-        choice_heading: "Elección",
-        choice_subtitle: "Personaliza tu sándwich con tus ingredientes favoritos.",
-        choice_choose_ing: "Elige tus ingredientes:",
-        choice_ham: "Jamón (Ham)",
-        choice_cheese: "Queso (Cheese)",
-        choice_combo: "Jamón y Queso",
-        choice_onion: "Cebolla (Onion)",
-        choice_tomato: "Tomate (Tomato)",
-        choice_add_btn: "Añadir al Carrito",
-        choice_add_another: "Añadir otra unidad",
-        choice_added_btn: "¡Añadido!",
-        choice_in_cart_title: "Ya tienes en tu carrito:",
-        choice_no_extras: "Sin extras",
-        choice_sandwich_with: "Sándwich con:",
-        choice_veg_error: "Has seleccionado solo vegetales (Cebolla/Tomate). Esta combinación no es válida. Por favor, añade Jamón o Queso.",
-        choice_select_one_alert: "Por favor, selecciona al menos un ingrediente.",
+        // comidas/sandwiches/sandwich_yorkqueso.html
+        yorkqueso_page_title: "York/Queso - Mi Negocio",
+        yorkqueso_back: "Volver a Sándwiches",
+        yorkqueso_img_alt: "York/Queso",
+        yorkqueso_heading: "York/Queso",
+        yorkqueso_subtitle: "Personaliza tu sándwich con tus ingredientes favoritos.",
+        yorkqueso_choose_ing: "Elige tus ingredientes:",
+        yorkqueso_ham: "Jamón (Ham)",
+        yorkqueso_cheese: "Queso (Cheese)",
+        yorkqueso_combo: "Jamón y Queso",
+        yorkqueso_onion: "Cebolla (Onion)",
+        yorkqueso_tomato: "Tomate (Tomato)",
+        yorkqueso_add_btn: "Añadir al Carrito",
+        yorkqueso_add_another: "Añadir otra unidad",
+        yorkqueso_added_btn: "¡Añadido!",
+        yorkqueso_in_cart_title: "Ya tienes en tu carrito:",
+        yorkqueso_no_extras: "Sin extras",
+        yorkqueso_sandwich_with: "Sándwich con:",
+        yorkqueso_veg_error: "Has seleccionado solo vegetales (Cebolla/Tomate). Esta combinación no es válida. Por favor, añade Jamón o Queso.",
+        yorkqueso_select_one_alert: "Por favor, selecciona al menos un ingrediente.",
         extra_ham_y_queso: "Jamón y Queso",
         extra_jamon: "Jamón",
         extra_queso: "Queso",
@@ -90,7 +90,7 @@ const TRADUCCIONES = {
         cart_wa_greeting: "¡Hola! Me gustaría realizar el siguiente pedido:",
         cart_wa_total: "TOTAL:",
         cart_order_registered_alert: "¡Pedido registrado! Se ha abierto WhatsApp para que lo envíes. Puedes consultar tu historial abajo.",
-        prod_sandwich_eleccion: "Elección"
+        prod_sandwich_yorkqueso: "York/Queso"
     },
     en: {
         // index.html
@@ -133,69 +133,34 @@ const TRADUCCIONES = {
         sand_chicken: "Chicken",
         sand_tuna: "Tuna Sandwich",
         sand_bacon: "Bacon Sandwich",
-        sand_choice: "Choice",
+        sand_yorkqueso: "York/Queso",
         sand_bacon_toast: "Bacon Toast",
 
-        // comidas/sanwiches/sandwich-eleccion.html
-        choice_page_title: "Choice - My Business",
-        choice_back: "Back to Sandwiches",
-        choice_img_alt: "Choice",
-        choice_heading: "Choice",
-        choice_subtitle: "Customise your sandwich with your favourite ingredients.",
-        choice_choose_ing: "Choose your ingredients:",
-        choice_ham: "Ham",
-        choice_cheese: "Cheese",
-        choice_combo: "Ham & Cheese",
-        choice_onion: "Onion",
-        choice_tomato: "Tomato",
-        choice_add_btn: "Add to Cart",
-        choice_add_another: "Add another one",
-        choice_added_btn: "Added!",
-        choice_in_cart_title: "Already in your cart:",
-        choice_no_extras: "No extras",
-        choice_sandwich_with: "Sandwich with:",
-        choice_veg_error: "You selected only vegetables (Onion/Tomato). This combination is not valid. Please add Ham or Cheese.",
-        choice_select_one_alert: "Please select at least one ingredient.",
+        // comidas/sandwiches/sandwich_yorkqueso.html
+        yorkqueso_page_title: "York/Queso - My Business",
+        yorkqueso_back: "Back to Sandwiches",
+        yorkqueso_img_alt: "York/Queso",
+        yorkqueso_heading: "York/Queso",
+        yorkqueso_subtitle: "Customise your sandwich with your favourite ingredients.",
+        yorkqueso_choose_ing: "Choose your ingredients:",
+        yorkqueso_ham: "Ham",
+        yorkqueso_cheese: "Cheese",
+        yorkqueso_combo: "Ham & Cheese",
+        yorkqueso_onion: "Onion",
+        yorkqueso_tomato: "Tomato",
+        yorkqueso_add_btn: "Add to Cart",
+        yorkqueso_add_another: "Add another one",
+        yorkqueso_added_btn: "Added!",
+        yorkqueso_in_cart_title: "Already in your cart:",
+        yorkqueso_no_extras: "No extras",
+        yorkqueso_sandwich_with: "Sandwich with:",
+        yorkqueso_veg_error: "You selected only vegetables (Onion/Tomato). This combination is not valid. Please add Ham or Cheese.",
+        yorkqueso_select_one_alert: "Please select at least one ingredient.",
         extra_ham_y_queso: "Ham & Cheese",
         extra_jamon: "Ham",
         extra_queso: "Cheese",
         extra_cebolla: "Onion",
         extra_tomate: "Tomato",
-
-// --- CLAVES PARA PIZZAS (AÑADIR DENTRO DE TU DICCIONARIO ES Y EN EN idioma.js) ---
-
-// En ES:
-pizzas_page_title: "Nuestras Pizzas - Mi Negocio",
-pizza_heading: "Nuestras Pizzas",
-pizza_subtitle: "Elige tu favorita y disfruta de un bocado delicioso.",
-pizza_back: "Volver a la carta",
-cat_pizzas: "Pizzas",
-pizza_tuna: "Pizza Atún",
-pizza_bacon: "Pizza Bacon",
-pizza_bolognese: "Pizza Boloñesa",
-pizza_margherita: "Pizza Margarita",
-pizza_pepperoni: "Pizza Pepperoni",
-pizza_chicken_pineapple: "Pizza Pollo y Piña",
-pizza_chicken: "Pizza Pollo",
-pizza_ham_pineapple: "Pizza York y Piña",
-pizza_ham: "Pizza York",
-
-// En EN:
-pizzas_page_title: "Our Pizzas - My Business",
-pizza_heading: "Our Pizzas",
-pizza_subtitle: "Pick your favorite and enjoy a delicious bite.",
-pizza_back: "Back to menu",
-cat_pizzas: "Pizzas",
-pizza_tuna: "Tuna Pizza",
-pizza_bacon: "Bacon Pizza",
-pizza_bolognese: "Bolognese Pizza",
-pizza_margherita: "Margherita Pizza",
-pizza_pepperoni: "Pepperoni Pizza",
-pizza_chicken_pineapple: "Chicken & Pineapple Pizza",
-pizza_chicken: "Chicken Pizza",
-pizza_ham_pineapple: "Ham & Pineapple Pizza",
-pizza_ham: "Ham Pizza",
-
 
         // carrito.html
         cart_page_title: "Your Cart - My Business",
@@ -218,7 +183,7 @@ pizza_ham: "Ham Pizza",
         cart_wa_greeting: "Hi! I would like to place the following order:",
         cart_wa_total: "TOTAL:",
         cart_order_registered_alert: "Order recorded! WhatsApp has opened so you can send it. You can check your history below.",
-        prod_sandwich_eleccion: "Choice"
+        prod_sandwich_yorkqueso: "York/Queso"
     }
 };
 
@@ -249,7 +214,7 @@ function traducirExtra(extra) {
 }
 
 function traducirProducto(nombre) {
-    if (nombre === "Elección") return t("prod_sandwich_eleccion");
+    if (nombre === "yorkqueso") return t("prod_sandwich_yorkqueso");
     return nombre;
 }
 
