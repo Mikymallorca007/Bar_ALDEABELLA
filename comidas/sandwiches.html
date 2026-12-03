@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Sándwiches - Mi Negocio</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Estilo para el contador del carrito */
+        .cart-icon-wrapper { position: relative; display: inline-block; }
+        .cart-badge { 
+            position: absolute; 
+            top: -8px; 
+            right: -8px; 
+            background-color: #E60012; 
+            color: white; 
+            font-size: 0.7rem; 
+            font-weight: bold; 
+            width: 18px; 
+            height: 18px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+    </style>
+</head>
+<body data-page-title-key="sandwiches_page_title">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
+                <button type="button" data-lang-btn="es" onclick="cambiarIdioma('es')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">ES</button>
+                <button type="button" data-lang-btn="en" onclick="cambiarIdioma('en')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">EN</button>
+            </div>
+            <a href="#"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline" data-i18n="nav_account">Mi Cuenta</a>
+            <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
+            
+            <!-- ICONO DEL CARRITO CON CONTADOR -->
+            <a href="../carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+            
+            <a href="#"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN DE SÁNDWICHES -->
+    <section class="menu-section" style="padding-top: 40px;">
+        <h2 data-i18n="sandwiches_heading">Nuestros Sándwiches</h2>
+        <p class="subtitle" data-i18n="sandwiches_subtitle">Elige tu favorito y disfruta de un bocado delicioso.</p>
+        
+        <a href="../index.html" style="display: inline-block; margin-bottom: 30px; color: #666; text-decoration: none;">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="sandwiches_back">Volver a la carta</span>
+        </a>
+
+        <div class="categories-grid" style="margin-top: 20px;">
+            
+            <!-- Sándwich 1: Pollo -->
+            <div class="category-card">
+                <img src="sandwiches/Sandwich Pollo.jpg" alt="Sándwich de Pollo" data-i18n-alt="sand_chicken">
+                <h3 data-i18n="sand_chicken">Sándwich de Pollo</h3>
+            </div>
+
+            <!-- Sándwich 2: Atún -->
+            <div class="category-card">
+                <img src="sandwiches/Sandwich Atun.jpg" alt="Sándwich de Atún" data-i18n-alt="sand_tuna">
+                <h3 data-i18n="sand_tuna">Sándwich de Atún</h3>
+            </div>
+
+            <!-- Sándwich 3: Bacon -->
+            <div class="category-card">
+                <img src="sandwiches/Sandwich Bacon.jpg" alt="Sándwich de Bacon" data-i18n-alt="sand_bacon">
+                <h3 data-i18n="sand_bacon">Sándwich de Bacon</h3>
+            </div>
+
+            <!-- Sándwich 4: Elección (ENLAZADO A LA PÁGINA DE DETALLES) -->
+            <a href="sandwiches/sandwich-eleccion.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="sandwiches/sandwich-eleccion.jpg" alt="Sándwich Elección" data-i18n-alt="sand_choice">
+                    <h3 data-i18n="sand_choice">Sándwich Elección</h3>
+                </div>
+            </a>
+
+            <!-- Sándwich 5: Tostadas de Bacon -->
+            <div class="category-card">
+                <img src="sandwiches/Tostadas Bacon.jpg" alt="Tostadas de Bacon" data-i18n-alt="sand_bacon_toast">
+                <h3 data-i18n="sand_bacon_toast">Tostadas de Bacon</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">© 2026 Mi Negocio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT PARA ACTUALIZAR EL CONTADOR DEL CARRITO -->
+    <script>
+        function actualizarContadorCarrito() {
+            // Leemos el carrito guardado en el navegador
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            // Actualizamos el numerito rojo
+            document.getElementById('cart-count').textContent = carrito.length;
+        }
+        
+        // Ejecutamos la función al cargar la página
+        document.addEventListener('DOMContentLoaded', actualizarContadorCarrito);
+    </script>
+    <script src="../idioma.js"></script>
+</body>
+</html>
