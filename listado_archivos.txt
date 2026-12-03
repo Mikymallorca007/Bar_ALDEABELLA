@@ -1,0 +1,24 @@
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\carrito-org.html
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\carrito.html
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\categorias
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\idioma.js
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\img
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\index-org.html
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\index.html
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\listado_archivos.txt
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\readmi
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\styles.css
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\categorias\cat-sandwiches.jpeg
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas\sandwiches-org.html
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas\sandwiches.html
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas\sanwiches
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas\sanwiches\Sandwich Atun.jpg
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas\sanwiches\Sandwich Bacon.jpg
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas\sanwiches\sandwich-eleccion.jpg
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas\sanwiches\Sandwich Pollo.jpg
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas\sanwiches\sandwich-eleccion-org.html
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas\sanwiches\sandwich-eleccion.html
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\comidas\sanwiches\Tostadas Bacon.jpg
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\img\producto-estrella.png
+D:\PAGUINA MACDONALS\Bar_ALDEABELLA-main\Bar_ALDEABELLA-main\img\tu-logo.png
