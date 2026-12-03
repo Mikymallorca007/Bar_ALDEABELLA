@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comidas - Mi Negocio</title>
+    <link rel="stylesheet" data-site-css="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .cart-icon-wrapper { position: relative; display: inline-block; }
+        .cart-badge { 
+            position: absolute; 
+            top: -8px; 
+            right: -8px; 
+            background-color: #E60012; 
+            color: white; 
+            font-size: 0.7rem; 
+            font-weight: bold; 
+            width: 18px; 
+            height: 18px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+
+        /* Oculta el medio círculo anterior de styles.css */
+        .categories-grid::before {
+            content: none;
+            display: none;
+        }
+
+        /* Óvalo completo detrás de todas las tarjetas (desde arriba hasta abajo) */
+        .menu-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-section > *:not(.ovalo-fondo-categorias) {
+            position: relative;
+            z-index: 1;
+        }
+
+        .ovalo-fondo-categorias {
+            position: absolute;
+            top: 130px;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(88vw, 760px);
+            background-color: var(--amarillo, #FFC72C);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body data-page-title-key="food_page_title">
+
+    <!-- HEADER / BARRA DE NAVEGACIÓN -->
+    <header class="header">
+        <div class="logo">
+            <a data-site-link="index.html"><img data-site-img="img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
+                <button type="button" data-lang-btn="es" onclick="cambiarIdioma('es')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">ES</button>
+                <button type="button" data-lang-btn="en" onclick="cambiarIdioma('en')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">EN</button>
+            </div>
+            <a href="#"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline" data-i18n="nav_account">Mi Cuenta</a>
+            <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
+            
+            <a data-site-link="carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+            
+            <a href="#"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN DE SUBCATEGORÍAS DE COMIDAS -->
+    <section class="menu-section" style="padding-top: 40px;">
+        <div class="ovalo-fondo-categorias" aria-hidden="true"></div>
+
+        <h2 data-i18n="food_heading">Comidas</h2>
+        <p class="subtitle" data-i18n="food_subtitle">Elige qué tipo de comida quieres ver.</p>
+        
+        <a data-site-link="index.html" style="display: inline-block; margin-bottom: 30px; color: #666; text-decoration: none;">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="pizza_back">Volver a la carta</span>
+        </a>
+
+        <div class="categories-grid" style="margin-top: 20px;">
+            
+            <!-- 1. Hamburguesas y Perritos Calientes -->
+            <a data-site-link="comidas/hamburguesas-y-perritos.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat_hamb_perrito.jpg" alt="Hamburguesas y Perritos" data-i18n-alt="cat_burgers_hotdogs">
+                    <h3 data-i18n="cat_burgers_hotdogs">Hambur/Perritos</h3>
+                </div>
+            </a>
+
+            <!-- 2. Bocadillos -->
+            <a data-site-link="comidas/bocadillos.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat_bocadillos.jpg" alt="Bocadillos" data-i18n-alt="cat_baguettes">
+                    <h3 data-i18n="cat_baguettes">Bocadillos</h3>
+                </div>
+            </a>
+
+            <!-- 3. Sándwiches o Tostadas -->
+            <a data-site-link="comidas/sandwiches.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat_sandwiches.jpg" alt="Sándwiches o Tostadas" data-i18n-alt="cat_sandwiches">
+                    <h3 data-i18n="cat_sandwiches">Sándwiches</h3>
+                </div>
+            </a>
+
+            <!-- 4. Pizzas -->
+            <a data-site-link="comidas/pizzas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat_pizzas.jpg" alt="Pizzas" data-i18n-alt="cat_pizzas">
+                    <h3 data-i18n="cat_pizzas">Pizzas</h3>
+                </div>
+            </a>
+
+            <!-- 5. Raciones -->
+            <a data-site-link="comidas/raciones.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat_raciones.jpg" alt="Raciones" data-i18n-alt="cat_portions">
+                    <h3 data-i18n="cat_portions">Raciones</h3>
+                </div>
+            </a>
+
+            <!-- 6. Desayunos -->
+            <a data-site-link="comidas/desayunos.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat_desayunos.jpg" alt="Desayunos" data-i18n-alt="cat_breakfasts">
+                    <h3 data-i18n="cat_breakfasts">Desayunos</h3>
+                </div>
+            </a>
+
+            <!-- 7. Platos Combinados -->
+            <a data-site-link="comidas/combinados.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat_combinados.jpg" alt="Platos Combinados" data-i18n-alt="cat_combos">
+                    <h3 data-i18n="cat_combos">Platos Combinados</h3>
+                </div>
+            </a>
+
+            <!-- 8. Rolls -->
+            <a data-site-link="comidas/rolls.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat_rolls.jpg" alt="Rolls" data-i18n-alt="cat_rolls">
+                    <h3 data-i18n="cat_rolls">Rolls</h3>
+                </div>
+            </a>
+
+            <!-- 9. Tortillas -->
+            <a data-site-link="comidas/tortillas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat_tortillas.jpg" alt="Tortillas" data-i18n-alt="cat_omelettes">
+                    <h3 data-i18n="cat_omelettes">Tortillas</h3>
+                </div>
+            </a>
+
+            <!-- 10. Pan de Ajo -->
+            <a data-site-link="comidas/pan_de_ajo.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat_pan_de_ajo.jpg" alt="Pan de Ajo" data-i18n-alt="cat_garlic_bread">
+                    <h3 data-i18n="cat_garlic_bread">Pan de Ajo</h3>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">© 2026 Mi Negocio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- RESOLUCIÓN DINÁMICA DE RUTAS Y CONTADOR DEL CARRITO -->
+    <script>
+        (function resolverRutasComidas() {
+            const partes = decodeURIComponent(window.location.pathname).split("/").filter(Boolean);
+            partes.pop();
+
+            const idxRaiz = partes.findIndex(p => /^Bar_ALDEABELLA-main/i.test(p) && p !== "Bar_ALDEABELLA-main");
+            const nivelesSubir = idxRaiz >= 0 ? (partes.length - 1 - idxRaiz) : 0;
+            const prefix = nivelesSubir > 0 ? "../".repeat(nivelesSubir) : "./";
+
+            window.RUTAS_APP = {
+                prefix,
+                resolver(rutaRelativa) {
+                    return this.prefix + String(rutaRelativa || "").replace(/^\/+/, "");
+                }
+            };
+
+            document.querySelectorAll("[data-site-css]").forEach(el => {
+                el.href = window.RUTAS_APP.resolver(el.getAttribute("data-site-css"));
+            });
+            document.querySelectorAll("[data-site-link]").forEach(el => {
+                el.href = window.RUTAS_APP.resolver(el.getAttribute("data-site-link"));
+            });
+            document.querySelectorAll("[data-site-img]").forEach(el => {
+                el.src = window.RUTAS_APP.resolver(el.getAttribute("data-site-img"));
+            });
+
+            const langScript = document.createElement("script");
+            langScript.src = window.RUTAS_APP.resolver("idioma.js");
+            document.body.appendChild(langScript);
+        })();
+
+        function actualizarContadorCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            document.getElementById('cart-count').textContent = carrito.length;
+        }
+        document.addEventListener('DOMContentLoaded', actualizarContadorCarrito);
+    </script>
+</body>
+</html>
