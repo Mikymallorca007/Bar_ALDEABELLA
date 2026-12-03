@@ -40,14 +40,14 @@ const TRADUCCIONES = {
         sand_chicken: "Sándwich de Pollo",
         sand_tuna: "Sándwich de Atún",
         sand_bacon: "Sándwich de Bacon",
-        sand_choice: "Sándwich Elección",
+        sand_choice: "Elección",
         sand_bacon_toast: "Tostadas de Bacon",
 
         // comidas/sanwiches/sandwich-eleccion.html
-        choice_page_title: "Sándwich Elección - Mi Negocio",
+        choice_page_title: "Elección - Mi Negocio",
         choice_back: "Volver a Sándwiches",
-        choice_img_alt: "Sándwich Elección",
-        choice_heading: "Sándwich Elección",
+        choice_img_alt: "Elección",
+        choice_heading: "Elección",
         choice_subtitle: "Personaliza tu sándwich con tus ingredientes favoritos.",
         choice_choose_ing: "Elige tus ingredientes:",
         choice_ham: "Jamón (Ham)",
@@ -90,7 +90,7 @@ const TRADUCCIONES = {
         cart_wa_greeting: "¡Hola! Me gustaría realizar el siguiente pedido:",
         cart_wa_total: "TOTAL:",
         cart_order_registered_alert: "¡Pedido registrado! Se ha abierto WhatsApp para que lo envíes. Puedes consultar tu historial abajo.",
-        prod_sandwich_eleccion: "Sándwich Elección"
+        prod_sandwich_eleccion: "Elección"
     },
     en: {
         // index.html
@@ -133,14 +133,14 @@ const TRADUCCIONES = {
         sand_chicken: "Chicken",
         sand_tuna: "Tuna Sandwich",
         sand_bacon: "Bacon Sandwich",
-        sand_choice: "Choice Sandwich",
+        sand_choice: "Choice",
         sand_bacon_toast: "Bacon Toast",
 
         // comidas/sanwiches/sandwich-eleccion.html
-        choice_page_title: "Choice Sandwich - My Business",
+        choice_page_title: "Choice - My Business",
         choice_back: "Back to Sandwiches",
-        choice_img_alt: "Choice Sandwich",
-        choice_heading: "Choice Sandwich",
+        choice_img_alt: "Choice",
+        choice_heading: "Choice",
         choice_subtitle: "Customise your sandwich with your favourite ingredients.",
         choice_choose_ing: "Choose your ingredients:",
         choice_ham: "Ham",
@@ -161,6 +161,41 @@ const TRADUCCIONES = {
         extra_queso: "Cheese",
         extra_cebolla: "Onion",
         extra_tomate: "Tomato",
+
+// --- CLAVES PARA PIZZAS (AÑADIR DENTRO DE TU DICCIONARIO ES Y EN EN idioma.js) ---
+
+// En ES:
+pizzas_page_title: "Nuestras Pizzas - Mi Negocio",
+pizza_heading: "Nuestras Pizzas",
+pizza_subtitle: "Elige tu favorita y disfruta de un bocado delicioso.",
+pizza_back: "Volver a la carta",
+cat_pizzas: "Pizzas",
+pizza_tuna: "Pizza Atún",
+pizza_bacon: "Pizza Bacon",
+pizza_bolognese: "Pizza Boloñesa",
+pizza_margherita: "Pizza Margarita",
+pizza_pepperoni: "Pizza Pepperoni",
+pizza_chicken_pineapple: "Pizza Pollo y Piña",
+pizza_chicken: "Pizza Pollo",
+pizza_ham_pineapple: "Pizza York y Piña",
+pizza_ham: "Pizza York",
+
+// En EN:
+pizzas_page_title: "Our Pizzas - My Business",
+pizza_heading: "Our Pizzas",
+pizza_subtitle: "Pick your favorite and enjoy a delicious bite.",
+pizza_back: "Back to menu",
+cat_pizzas: "Pizzas",
+pizza_tuna: "Tuna Pizza",
+pizza_bacon: "Bacon Pizza",
+pizza_bolognese: "Bolognese Pizza",
+pizza_margherita: "Margherita Pizza",
+pizza_pepperoni: "Pepperoni Pizza",
+pizza_chicken_pineapple: "Chicken & Pineapple Pizza",
+pizza_chicken: "Chicken Pizza",
+pizza_ham_pineapple: "Ham & Pineapple Pizza",
+pizza_ham: "Ham Pizza",
+
 
         // carrito.html
         cart_page_title: "Your Cart - My Business",
@@ -183,7 +218,7 @@ const TRADUCCIONES = {
         cart_wa_greeting: "Hi! I would like to place the following order:",
         cart_wa_total: "TOTAL:",
         cart_order_registered_alert: "Order recorded! WhatsApp has opened so you can send it. You can check your history below.",
-        prod_sandwich_eleccion: "Choice Sandwich"
+        prod_sandwich_eleccion: "Choice"
     }
 };
 
@@ -214,7 +249,7 @@ function traducirExtra(extra) {
 }
 
 function traducirProducto(nombre) {
-    if (nombre === "Sándwich Elección") return t("prod_sandwich_eleccion");
+    if (nombre === "Elección") return t("prod_sandwich_eleccion");
     return nombre;
 }
 
