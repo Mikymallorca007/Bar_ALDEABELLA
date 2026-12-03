@@ -130,7 +130,7 @@ const TRADUCCIONES = {
         sandwiches_heading: "Our Sandwiches",
         sandwiches_subtitle: "Pick your favourite and enjoy a delicious bite.",
         sandwiches_back: "Back to menu",
-        sand_chicken: "Chicken Sandwich",
+        sand_chicken: "Chicken Sandwich78",
         sand_tuna: "Tuna Sandwich",
         sand_bacon: "Bacon Sandwich",
         sand_choice: "Choice Sandwich",
