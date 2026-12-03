@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestra Carta - Mi Negocio</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" data-site-css="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* Estilo para el contador del carrito en el header */
         .cart-icon-wrapper {
             position: relative;
             display: inline-block;
@@ -30,12 +29,12 @@
         }
     </style>
 </head>
-<body>
+<body data-page-title-key="index_page_title">
 
     <!-- HEADER / BARRA DE NAVEGACIÓN -->
     <header class="header">
         <div class="logo">
-            <a href="index.html"><img src="img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
+            <a data-site-link="index.html"><img data-site-img="img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
         </div>
         <nav class="nav-icons">
             <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
@@ -47,7 +46,7 @@
             <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
             
             <!-- ICONO DEL CARRITO CON CONTADOR -->
-            <a href="carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+            <a data-site-link="carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span class="cart-badge" id="cart-count">0</span>
             </a>
@@ -62,60 +61,52 @@
             <h1 data-i18n="hero_title">Nuestra carta</h1>
         </div>
         <div class="hero-image">
-            <img src="img/producto-estrella.png" alt="Producto Estrella" data-i18n-alt="hero_img_alt">
+            <img data-site-img="img/producto-estrella.png" alt="Producto Estrella" data-i18n-alt="hero_img_alt">
         </div>
         <div class="floating-icon">
             <i class="fa-solid fa-star"></i>
         </div>
     </section>
 
-    <!-- SECCIÓN EXPLORA EL MENÚ -->
+    <!-- SECCIÓN CATEGORÍAS GENERALES -->
     <section class="menu-section">
         <h2 data-i18n="menu_heading">Explora el Menú de Mi Negocio</h2>
-        <p class="subtitle" data-i18n="menu_subtitle">Descubre opciones irresistibles, desde nuestra carta de platos fuertes hasta postres.</p>
+        <p class="subtitle" data-i18n="menu_subtitle">Elige una categoría principal para ver sus opciones.</p>
 
-
-<div class="categories-grid">
-            <!-- SÁNDWICHES (ENLACE A LA CATEGORÍA) -->
-            <a href="comidas/sandwiches.html" style="text-decoration: none; color: inherit;">
+        <div class="categories-grid">
+            
+            <!-- 1. COMIDAS -->
+            <a data-site-link="comidas.html" style="text-decoration: none; color: inherit;">
                 <div class="category-card">
-                    <img src="categorias/cat-sandwiches.jpg" alt="Sándwiches">
-                    <h3 data-i18n="cat_sandwiches">Sándwiches</h3>
+                    <img data-site-img="categorias/cat-comidas.jpg" alt="Comidas" data-i18n-alt="cat_food">
+                    <h3 data-i18n="cat_food">Comidas</h3>
                 </div>
             </a>
 
-            <!-- PIZZAS (ENLACE A LA CATEGORÍA) -->
-            <a href="comidas/pizzas.html" style="text-decoration: none; color: inherit;">
+            <!-- 2. BEBIDAS -->
+            <a data-site-link="Bebidas/En Construccion.html" style="text-decoration: none; color: inherit;">
                 <div class="category-card">
-                    <img src="categorias/cat-pizzas.jpg" alt="Pizzas">
-                    <h3 data-i18n="cat_pizzas">Pizzas</h3>
+                    <img data-site-img="categorias/cat-bebidas.jpg" alt="Bebidas" data-i18n-alt="cat_drinks">
+                    <h3 data-i18n="cat_drinks">Bebidas</h3>
                 </div>
             </a>
 
-            <div class="category-card">
-                <img src="img/cat-postres.png" alt="Postres">
-                <h3 data-i18n="cat_desserts">Postres</h3>
-            </div>
-            <div class="category-card">
-                <img src="img/cat-cafe.png" alt="Cafetería">
-                <h3 data-i18n="cat_cafe">Cafetería</h3>
-            </div>
-            <div class="category-card">
-                <img src="img/cat-ensaladas.png" alt="Ensaladas">
-                <h3 data-i18n="cat_salads">Ensaladas</h3>
-            </div>
-            <div class="category-card">
-                <img src="img/cat-bebidas.png" alt="Bebidas">
-                <h3 data-i18n="cat_drinks">Bebidas</h3>
-            </div>
-            <div class="category-card">
-                <img src="img/cat-especial.png" alt="Sin Gluten" data-i18n-alt="cat_special_alt">
-                <h3 data-i18n="cat_special">Opciones Especiales</h3>
-            </div>
-            <div class="category-card">
-                <img src="img/cat-packs.png" alt="Packs">
-                <h3 data-i18n="cat_packs">Packs para compartir</h3>
-            </div>
+            <!-- 3. HELADOS -->
+            <a data-site-link="Helados/Helados.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat-helados.jpg" alt="Helados" data-i18n-alt="cat_icecream">
+                    <h3 data-i18n="cat_icecream">Helados</h3>
+                </div>
+            </a>
+
+            <!-- 4. SNACKS Y DULCES -->
+            <a data-site-link="Chocolates-Golosinas-Patatillas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-site-img="categorias/cat-snacks-dulces.jpg" alt="Snacks y dulces" data-i18n-alt="cat_snacks_sweets">
+                    <h3 data-i18n="cat_snacks_sweets">Snacks y dulces</h3>
+                </div>
+            </a>
+
         </div>
 
         <div class="info-links">
@@ -128,7 +119,7 @@
     <section class="promo-section">
         <div class="promo-container">
             <div class="promo-image">
-                <img src="img/promo-app.png" alt="Promoción de Bienvenida" data-i18n-alt="promo_img_alt">
+                <img data-site-img="img/promo-app.png" alt="Promoción de Bienvenida" data-i18n-alt="promo_img_alt">
             </div>
             <div class="promo-text">
                 <h2 data-i18n="promo_title">Tu oferta de bienvenida te espera...</h2>
@@ -145,14 +136,43 @@
         </div>
     </footer>
 
-    <!-- SCRIPT PARA ACTUALIZAR EL CONTADOR -->
+    <!-- RESOLUCIÓN DINÁMICA DE RUTAS Y CONTADOR DEL CARRITO -->
     <script>
+        (function resolverRutasIndex() {
+            const partes = decodeURIComponent(window.location.pathname).split("/").filter(Boolean);
+            partes.pop();
+
+            const idxRaiz = partes.findIndex(p => /^Bar_ALDEABELLA-main/i.test(p) && p !== "Bar_ALDEABELLA-main");
+            const nivelesSubir = idxRaiz >= 0 ? (partes.length - 1 - idxRaiz) : 0;
+            const prefix = nivelesSubir > 0 ? "../".repeat(nivelesSubir) : "./";
+
+            window.RUTAS_APP = {
+                prefix,
+                resolver(rutaRelativa) {
+                    return this.prefix + String(rutaRelativa || "").replace(/^\/+/, "");
+                }
+            };
+
+            document.querySelectorAll("[data-site-css]").forEach(el => {
+                el.href = window.RUTAS_APP.resolver(el.getAttribute("data-site-css"));
+            });
+            document.querySelectorAll("[data-site-link]").forEach(el => {
+                el.href = window.RUTAS_APP.resolver(el.getAttribute("data-site-link"));
+            });
+            document.querySelectorAll("[data-site-img]").forEach(el => {
+                el.src = window.RUTAS_APP.resolver(el.getAttribute("data-site-img"));
+            });
+
+            const langScript = document.createElement("script");
+            langScript.src = window.RUTAS_APP.resolver("idioma.js");
+            document.body.appendChild(langScript);
+        })();
+
         function actualizarContadorCarrito() {
             let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
             document.getElementById('cart-count').textContent = carrito.length;
         }
         document.addEventListener('DOMContentLoaded', actualizarContadorCarrito);
     </script>
-    <script src="idioma.js"></script>
 </body>
 </html>
