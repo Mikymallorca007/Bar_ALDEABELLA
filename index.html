@@ -35,15 +35,19 @@
     <!-- HEADER / BARRA DE NAVEGACIÓN -->
     <header class="header">
         <div class="logo">
-            <a href="index.html"><img src="img/tu-logo.png" alt="Logo Mi Negocio" height="40"></a>
+            <a href="index.html"><img src="img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
         </div>
         <nav class="nav-icons">
+            <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
+                <button type="button" data-lang-btn="es" onclick="cambiarIdioma('es')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">ES</button>
+                <button type="button" data-lang-btn="en" onclick="cambiarIdioma('en')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">EN</button>
+            </div>
             <a href="#"><i class="fa-solid fa-location-dot"></i></a>
-            <a href="#" class="btn-outline">Mi Cuenta</a>
-            <a href="#" class="btn-yellow">A DOMICILIO</a>
+            <a href="#" class="btn-outline" data-i18n="nav_account">Mi Cuenta</a>
+            <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
             
             <!-- ICONO DEL CARRITO CON CONTADOR -->
-            <a href="carrito.html" title="Ver Carrito" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+            <a href="carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span class="cart-badge" id="cart-count">0</span>
             </a>
@@ -55,10 +59,10 @@
     <!-- SECCIÓN HERO (Portada principal) -->
     <section class="hero">
         <div class="hero-text">
-            <h1>Nuestra carta</h1>
+            <h1 data-i18n="hero_title">Nuestra carta</h1>
         </div>
         <div class="hero-image">
-            <img src="img/producto-estrella.png" alt="Producto Estrella">
+            <img src="img/producto-estrella.png" alt="Producto Estrella" data-i18n-alt="hero_img_alt">
         </div>
         <div class="floating-icon">
             <i class="fa-solid fa-star"></i>
@@ -67,73 +71,73 @@
 
     <!-- SECCIÓN EXPLORA EL MENÚ -->
     <section class="menu-section">
-        <h2>Explora el Menú de Mi Negocio</h2>
-        <p class="subtitle">Descubre opciones irresistibles, desde nuestra carta de platos fuertes hasta postres.</p>
+        <h2 data-i18n="menu_heading">Explora el Menú de Mi Negocio</h2>
+        <p class="subtitle" data-i18n="menu_subtitle">Descubre opciones irresistibles, desde nuestra carta de platos fuertes hasta postres.</p>
 
         <div class="search-bar">
-            <input type="text" placeholder="¿Qué te apetece comer hoy?">
+            <input type="text" placeholder="¿Qué te apetece comer hoy?" data-i18n-placeholder="search_placeholder">
             <i class="fa-solid fa-magnifying-glass"></i>
         </div>
 
         <div class="categories-grid">
             <div class="category-card">
                 <img src="img/cat-ofertas.png" alt="Ofertas">
-                <h3>Ofertas</h3>
+                <h3 data-i18n="cat_offers">Ofertas</h3>
             </div>
             <div class="category-card">
                 <img src="img/cat-novedades.png" alt="Novedades">
-                <h3>Novedades</h3>
+                <h3 data-i18n="cat_news">Novedades</h3>
             </div>
             <div class="category-card">
                 <img src="img/cat-hamburguesas.png" alt="Platos Fuertes">
-                <h3>Platos Fuertes</h3>
+                <h3 data-i18n="cat_mains">Platos Fuertes</h3>
             </div>
             <div class="category-card">
                 <img src="img/cat-complementos.png" alt="Complementos">
-                <h3>Complementos</h3>
+                <h3 data-i18n="cat_sides">Complementos</h3>
             </div>
             
             <!-- SÁNDWICHES (ENLACE A LA CATEGORÍA) -->
             <a href="comidas/sandwiches.html" style="text-decoration: none; color: inherit;">
                 <div class="category-card">
                     <img src="Categorias/cat-sandwiches.jpeg" alt="Sándwiches">
-                    <h3>Sándwiches</h3>
+                    <h3 data-i18n="cat_sandwiches">Sándwiches</h3>
                 </div>
             </a>
 
             <div class="category-card">
                 <img src="img/cat-menu.png" alt="Menús">
-                <h3>Menús</h3>
+                <h3 data-i18n="cat_menus">Menús</h3>
             </div>
             <div class="category-card">
                 <img src="img/cat-postres.png" alt="Postres">
-                <h3>Postres</h3>
+                <h3 data-i18n="cat_desserts">Postres</h3>
             </div>
             <div class="category-card">
                 <img src="img/cat-cafe.png" alt="Cafetería">
-                <h3>Cafetería</h3>
+                <h3 data-i18n="cat_cafe">Cafetería</h3>
             </div>
             <div class="category-card">
                 <img src="img/cat-ensaladas.png" alt="Ensaladas">
-                <h3>Ensaladas</h3>
+                <h3 data-i18n="cat_salads">Ensaladas</h3>
             </div>
             <div class="category-card">
                 <img src="img/cat-bebidas.png" alt="Bebidas">
-                <h3>Bebidas</h3>
+                <h3 data-i18n="cat_drinks">Bebidas</h3>
             </div>
             <div class="category-card">
-                <img src="img/cat-especial.png" alt="Sin Gluten">
-                <h3>Opciones Especiales</h3>
+                <img src="img/cat-especial.png" alt="Sin Gluten" data-i18n-alt="cat_special_alt">
+                <h3 data-i18n="cat_special">Opciones Especiales</h3>
             </div>
             <div class="category-card">
                 <img src="img/cat-packs.png" alt="Packs">
-                <h3>Packs para compartir</h3>
+                <h3 data-i18n="cat_packs">Packs para compartir</h3>
             </div>
         </div>
 
         <div class="info-links">
-            <a href="#">Ver alérgenos ></a>
-            <p>Productos para consumo inmediato. Consulta las condiciones de tu local.</p>
+            <a href="#" data-i18n="info_allergens">Ver alérgenos ></a>
+            <p data-i18n="info_conditions">Productos para consumo inmediato. Consulta las condiciones de tu local.</p>
         </div>
     </section>
 
@@ -141,12 +145,12 @@
     <section class="promo-section">
         <div class="promo-container">
             <div class="promo-image">
-                <img src="img/promo-app.png" alt="Promoción de Bienvenida">
+                <img src="img/promo-app.png" alt="Promoción de Bienvenida" data-i18n-alt="promo_img_alt">
             </div>
             <div class="promo-text">
-                <h2>Tu oferta de bienvenida te espera...</h2>
-                <p>Al igual que muchas otras, ¡sólo en nuestra App!</p>
-                <a href="#" class="btn-yellow">ÚNETE A MI NEGOCIO</a>
+                <h2 data-i18n="promo_title">Tu oferta de bienvenida te espera...</h2>
+                <p data-i18n="promo_subtitle">Al igual que muchas otras, ¡sólo en nuestra App!</p>
+                <a href="#" class="btn-yellow" data-i18n="promo_cta">ÚNETE A MI NEGOCIO</a>
             </div>
         </div>
     </section>
@@ -154,7 +158,7 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-bottom">
-            <p>© 2026 Mi Negocio. Todos los derechos reservados.</p>
+            <p data-i18n="footer_copyright">© 2026 Mi Negocio. Todos los derechos reservados.</p>
         </div>
     </footer>
 
@@ -166,5 +170,6 @@
         }
         document.addEventListener('DOMContentLoaded', actualizarContadorCarrito);
     </script>
+    <script src="idioma.js"></script>
 </body>
 </html>

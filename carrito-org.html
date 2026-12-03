@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Carrito - Mi Negocio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .cart-page { max-width: 1000px; margin: 40px auto; padding: 0 20px; display: flex; gap: 40px; align-items: flex-start; min-height: 60vh; }
+        .cart-items-container { flex: 2; background: #fff; border-radius: 20px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .cart-summary { flex: 1; background: #fff; border-radius: 20px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: sticky; top: 20px; }
+        .cart-page h1 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 800; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #eee; }
+        .cart-item:last-child { border-bottom: none; }
+        .item-info h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; }
+        .item-info p { font-size: 0.9rem; color: #666; }
+        
+        .item-quantity { background-color: var(--amarillo); color: var(--texto-oscuro); padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; margin-left: 10px; }
+        .item-price { font-weight: 800; font-size: 1.2rem; margin-right: 20px; }
+        .btn-delete { background: #ffe6e6; color: #E60012; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; transition: background 0.3s; display: flex; align-items: center; justify-content: center; }
+        .btn-delete:hover { background: #ffcccc; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 1.1rem; color: #666; }
+        .summary-total { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 20px; border-top: 2px solid #eee; font-size: 1.5rem; font-weight: 800; color: var(--texto-oscuro); }
+        .btn-checkout { width: 100%; background-color: var(--amarillo); color: var(--texto-oscuro); border: none; padding: 15px; font-size: 1.2rem; font-weight: 700; border-radius: 30px; cursor: pointer; margin-top: 30px; transition: background 0.3s, transform 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-checkout:hover { background-color: var(--amarillo-hover); transform: scale(1.02); }
+        .empty-cart { text-align: center; padding: 50px 0; color: #666; }
+        .empty-cart i { font-size: 3rem; color: #ddd; margin-bottom: 20px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #666; text-decoration: none; font-weight: 600; }
+        .back-link:hover { color: var(--texto-oscuro); }
+        
+        .cart-icon-wrapper { position: relative; display: inline-block; }
+        .cart-badge { position: absolute; top: -8px; right: -8px; background-color: #E60012; color: white; font-size: 0.7rem; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        
+        .history-section { max-width: 1000px; margin: 60px auto; padding: 0 20px; }
+        .history-section h2 { font-size: 2rem; margin-bottom: 20px; font-weight: 800; }
+        .history-card { background: #fff; border-radius: 20px; padding: 20px 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; border-left: 5px solid var(--amarillo); }
+        .history-header { display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; color: #666; font-size: 0.9rem; }
+        .history-items { font-size: 1rem; margin-bottom: 10px; line-height: 1.6; }
+        .history-total { text-align: right; font-weight: 800; font-size: 1.2rem; color: var(--texto-oscuro); }
+        
+        @media (max-width: 768px) { 
+            .cart-page { flex-direction: column; } 
+            .cart-summary { position: static; width: 100%; } 
+            .cart-items-container { width: 100%; } 
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="index.html"><img src="img/tu-logo.png" alt="Logo Mi Negocio" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <a href="#"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline">Mi Cuenta</a>
+            <a href="#" class="btn-yellow">A DOMICILIO</a>
+            
+            <a href="carrito.html" title="Ver Carrito" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+            
+            <a href="#"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <section class="cart-page">
+        <div style="width: 100%; text-align: left; position: absolute; top: 100px; left: 20px;">
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Seguir comprando</a>
+        </div>
+
+        <div class="cart-items-container">
+            <h1>Tu Carrito</h1>
+            <div id="lista-carrito"></div>
+        </div>
+
+        <div class="cart-summary">
+            <h2>Resumen del Pedido</h2>
+            <div style="margin-top: 20px;">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">0.00 €</span>
+                </div>
+                <div class="summary-row">
+                    <span>Envío</span>
+                    <span>Gratis</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="total">0.00 €</span>
+                </div>
+            </div>
+            <button class="btn-checkout" onclick="tramitarPedido()">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i> Pedir por WhatsApp
+            </button>
+        </div>
+    </section>
+
+    <section class="history-section">
+        <h2>Historial de Pedidos</h2>
+        <div id="historial-pedidos"></div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 Mi Negocio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const TELEFONO_WHATSAPP = "34652399666";
+
+        function actualizarContadorCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            document.getElementById('cart-count').textContent = carrito.length;
+        }
+
+        function agruparProductos(listaProductos) {
+            const agrupados = {};
+            listaProductos.forEach(prod => {
+                const extrasKey = prod.extras ? prod.extras.sort().join(',') : "";
+                const clave = `${prod.nombre}-${extrasKey}-${prod.precioTotal}`;
+                if (agrupados[clave]) {
+                    agrupados[clave].cantidad += 1;
+                } else {
+                    agrupados[clave] = { ...prod, cantidad: 1 };
+                }
+            });
+            return Object.values(agrupados);
+        }
+
+        function renderizarCarrito() {
+            const listaCarrito = document.getElementById('lista-carrito');
+            const subtotalElement = document.getElementById('subtotal');
+            const totalElement = document.getElementById('total');
+            
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            listaCarrito.innerHTML = '';
+            
+            if (carrito.length === 0) {
+                listaCarrito.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>Tu carrito está vacío.</p>
+                        <a href="comidas/sandwiches.html" class="btn-yellow" style="display: inline-block; margin-top: 20px; text-decoration: none;">Ver Sándwiches</a>
+                    </div>
+                `;
+                subtotalElement.textContent = '0.00 €';
+                totalElement.textContent = '0.00 €';
+                actualizarContadorCarrito();
+                return;
+            }
+
+            let total = 0;
+            const carritoAgrupado = agruparProductos(carrito);
+
+            carritoAgrupado.forEach((producto, index) => {
+                total += producto.precioTotal * producto.cantidad;
+                let extrasTexto = "";
+                if (producto.extras && producto.extras.length > 0 && producto.extras[0] !== "") {
+                    // EN LA WEB: Mantenemos "Ingredientes:" para que se entienda en la interfaz
+                    extrasTexto = `<p>Ingredientes: ${producto.extras.join(', ')}</p>`;
+                }
+                const cantidadTexto = producto.cantidad > 1 ? `<span class="item-quantity">x${producto.cantidad}</span>` : "";
+                const itemHTML = `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h3>${producto.nombre} ${cantidadTexto}</h3>
+                            ${extrasTexto}
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <div class="item-price">${(producto.precioTotal * producto.cantidad).toFixed(2)} €</div>
+                            <button class="btn-delete" onclick="eliminarProductoAgrupado('${producto.nombre}', '${producto.extras ? producto.extras.join(',') : ''}')">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listaCarrito.innerHTML += itemHTML;
+            });
+
+            subtotalElement.textContent = total.toFixed(2) + ' €';
+            totalElement.textContent = total.toFixed(2) + ' €';
+            actualizarContadorCarrito();
+        }
+
+        function eliminarProductoAgrupado(nombre, extrasString) {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            carrito = carrito.filter(prod => {
+                const prodExtras = prod.extras ? prod.extras.sort().join(',') : "";
+                return !(prod.nombre === nombre && prodExtras === extrasString);
+            });
+            localStorage.setItem('Carrito', JSON.stringify(carrito));
+            renderizarCarrito();
+        }
+
+        function renderizarHistorial() {
+            const historialContainer = document.getElementById('historial-pedidos');
+            let historial = JSON.parse(localStorage.getItem('HistorialPedidos')) || [];
+            historialContainer.innerHTML = '';
+
+            if (historial.length === 0) {
+                historialContainer.innerHTML = `<p style="color: #666;">Aún no has realizado ningún pedido.</p>`;
+                return;
+            }
+
+            historial.reverse().forEach(pedido => {
+                let itemsHTML = "";
+                const productosAgrupados = agruparProductos(pedido.productos);
+                
+                productosAgrupados.forEach(prod => {
+                    let extras = (prod.extras && prod.extras.length > 0 && prod.extras[0] !== "") ? ` (Ingredientes: ${prod.extras.join(', ')})` : "";
+                    const cantidadTexto = prod.cantidad > 1 ? ` x${prod.cantidad}` : "";
+                    itemsHTML += `<div>• ${prod.nombre}${cantidadTexto}${extras} - ${(prod.precioTotal * prod.cantidad).toFixed(2)} €</div>`;
+                });
+
+                const cardHTML = `
+                    <div class="history-card">
+                        <div class="history-header">
+                            <span><strong>Pedido #${pedido.id}</strong></span>
+                            <span>${pedido.fecha}</span>
+                        </div>
+                        <div class="history-items">${itemsHTML}</div>
+                        <div class="history-total">Total: ${pedido.total.toFixed(2)} €</div>
+                    </div>
+                `;
+                historialContainer.innerHTML += cardHTML;
+            });
+        }
+
+        function tramitarPedido() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            if (carrito.length === 0) {
+                alert("Tu carrito está vacío. Añade algún producto antes de tramitar.");
+                return;
+            }
+
+            let mensaje = "¡Hola! Me gustaría realizar el siguiente pedido:\n\n";
+            let total = 0;
+            const carritoAgrupado = agruparProductos(carrito);
+
+            carritoAgrupado.forEach((producto) => {
+                const subtotalProd = producto.precioTotal * producto.cantidad;
+                total += subtotalProd;
+                
+                let extrasTexto = "";
+                if (producto.extras && producto.extras.length > 0 && producto.extras[0] !== "") {
+                    // AQUÍ ESTÁ EL CAMBIO REAL PARA WHATSAPP: Solo paréntesis, sin la palabra "Ingredientes:"
+                    extrasTexto = ` (${producto.extras.join(', ')})`;
+                }
+
+                if (producto.cantidad > 1) {
+                    mensaje += `*${producto.cantidad}x* ${producto.nombre}${extrasTexto} - ${subtotalProd.toFixed(2)} €\n`;
+                } else {
+                    mensaje += `1x ${producto.nombre}${extrasTexto} - ${subtotalProd.toFixed(2)} €\n`;
+                }
+            });
+
+            mensaje += `\n*TOTAL: ${total.toFixed(2)} €*`;
+
+            let historial = JSON.parse(localStorage.getItem('HistorialPedidos')) || [];
+            const fechaActual = new Date().toLocaleString('es-ES');
+            const nuevoPedido = {
+                id: Date.now().toString().slice(-4),
+                fecha: fechaActual,
+                productos: carrito, 
+                total: total
+            };
+            historial.push(nuevoPedido);
+            localStorage.setItem('HistorialPedidos', JSON.stringify(historial));
+
+            renderizarHistorial();
+
+            const mensajeCodificado = encodeURIComponent(mensaje);
+            const urlWhatsApp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${mensajeCodificado}`;
+            window.open(urlWhatsApp, '_blank');
+
+            localStorage.removeItem('Carrito');
+            renderizarCarrito();
+            
+            alert("¡Pedido registrado! Se ha abierto WhatsApp para que lo envíes. Puedes consultar tu historial abajo.");
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarCarrito();
+            renderizarHistorial();
+        });
+    </script>
+</body>
+</html>

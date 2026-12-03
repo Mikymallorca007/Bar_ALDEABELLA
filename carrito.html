@@ -47,18 +47,22 @@
         }
     </style>
 </head>
-<body>
+<body data-page-title-key="cart_page_title">
 
     <header class="header">
         <div class="logo">
-            <a href="index.html"><img src="img/tu-logo.png" alt="Logo Mi Negocio" height="40"></a>
+            <a href="index.html"><img src="img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
         </div>
         <nav class="nav-icons">
+            <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
+                <button type="button" data-lang-btn="es" onclick="cambiarIdioma('es')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">ES</button>
+                <button type="button" data-lang-btn="en" onclick="cambiarIdioma('en')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">EN</button>
+            </div>
             <a href="#"><i class="fa-solid fa-location-dot"></i></a>
-            <a href="#" class="btn-outline">Mi Cuenta</a>
-            <a href="#" class="btn-yellow">A DOMICILIO</a>
+            <a href="#" class="btn-outline" data-i18n="nav_account">Mi Cuenta</a>
+            <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
             
-            <a href="carrito.html" title="Ver Carrito" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+            <a href="carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span class="cart-badge" id="cart-count">0</span>
             </a>
@@ -69,47 +73,48 @@
 
     <section class="cart-page">
         <div style="width: 100%; text-align: left; position: absolute; top: 100px; left: 20px;">
-            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Seguir comprando</a>
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="cart_back_shopping">Seguir comprando</span></a>
         </div>
 
         <div class="cart-items-container">
-            <h1>Tu Carrito</h1>
+            <h1 data-i18n="cart_heading">Tu Carrito</h1>
             <div id="lista-carrito"></div>
         </div>
 
         <div class="cart-summary">
-            <h2>Resumen del Pedido</h2>
+            <h2 data-i18n="cart_summary_title">Resumen del Pedido</h2>
             <div style="margin-top: 20px;">
                 <div class="summary-row">
-                    <span>Subtotal</span>
+                    <span data-i18n="cart_subtotal_label">Subtotal</span>
                     <span id="subtotal">0.00 €</span>
                 </div>
                 <div class="summary-row">
-                    <span>Envío</span>
-                    <span>Gratis</span>
+                    <span data-i18n="cart_shipping_label">Envío</span>
+                    <span data-i18n="cart_shipping_free">Gratis</span>
                 </div>
                 <div class="summary-total">
-                    <span>Total</span>
+                    <span data-i18n="cart_total_label">Total</span>
                     <span id="total">0.00 €</span>
                 </div>
             </div>
             <button class="btn-checkout" onclick="tramitarPedido()">
-                <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i> Pedir por WhatsApp
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i> <span data-i18n="cart_whatsapp_btn">Pedir por WhatsApp</span>
             </button>
         </div>
     </section>
 
     <section class="history-section">
-        <h2>Historial de Pedidos</h2>
+        <h2 data-i18n="cart_history_title">Historial de Pedidos</h2>
         <div id="historial-pedidos"></div>
     </section>
 
     <footer class="footer">
         <div class="footer-bottom">
-            <p>© 2026 Mi Negocio. Todos los derechos reservados.</p>
+            <p data-i18n="footer_copyright">© 2026 Mi Negocio. Todos los derechos reservados.</p>
         </div>
     </footer>
 
+    <script src="idioma.js"></script>
     <script>
         const TELEFONO_WHATSAPP = "34652399666";
 
@@ -121,7 +126,7 @@
         function agruparProductos(listaProductos) {
             const agrupados = {};
             listaProductos.forEach(prod => {
-                const extrasKey = prod.extras ? prod.extras.sort().join(',') : "";
+                const extrasKey = prod.extras ? prod.extras.slice().sort().join(',') : "";
                 const clave = `${prod.nombre}-${extrasKey}-${prod.precioTotal}`;
                 if (agrupados[clave]) {
                     agrupados[clave].cantidad += 1;
@@ -144,8 +149,8 @@
                 listaCarrito.innerHTML = `
                     <div class="empty-cart">
                         <i class="fa-solid fa-cart-shopping"></i>
-                        <p>Tu carrito está vacío.</p>
-                        <a href="comidas/sandwiches.html" class="btn-yellow" style="display: inline-block; margin-top: 20px; text-decoration: none;">Ver Sándwiches</a>
+                        <p>${t("cart_empty_msg")}</p>
+                        <a href="comidas/sandwiches.html" class="btn-yellow" style="display: inline-block; margin-top: 20px; text-decoration: none;">${t("cart_view_sandwiches")}</a>
                     </div>
                 `;
                 subtotalElement.textContent = '0.00 €';
@@ -161,14 +166,16 @@
                 total += producto.precioTotal * producto.cantidad;
                 let extrasTexto = "";
                 if (producto.extras && producto.extras.length > 0 && producto.extras[0] !== "") {
+                    const extrasTraducidos = producto.extras.map(traducirExtra).join(', ');
                     // EN LA WEB: Mantenemos "Ingredientes:" para que se entienda en la interfaz
-                    extrasTexto = `<p>Ingredientes: ${producto.extras.join(', ')}</p>`;
+                    extrasTexto = `<p>${t("cart_ingredients_label")} ${extrasTraducidos}</p>`;
                 }
                 const cantidadTexto = producto.cantidad > 1 ? `<span class="item-quantity">x${producto.cantidad}</span>` : "";
+                const nombreTraducido = traducirProducto(producto.nombre);
                 const itemHTML = `
                     <div class="cart-item">
                         <div class="item-info">
-                            <h3>${producto.nombre} ${cantidadTexto}</h3>
+                            <h3>${nombreTraducido} ${cantidadTexto}</h3>
                             ${extrasTexto}
                         </div>
                         <div style="display: flex; align-items: center;">
@@ -190,7 +197,7 @@
         function eliminarProductoAgrupado(nombre, extrasString) {
             let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
             carrito = carrito.filter(prod => {
-                const prodExtras = prod.extras ? prod.extras.sort().join(',') : "";
+                const prodExtras = prod.extras ? prod.extras.slice().sort().join(',') : "";
                 return !(prod.nombre === nombre && prodExtras === extrasString);
             });
             localStorage.setItem('Carrito', JSON.stringify(carrito));
@@ -203,28 +210,32 @@
             historialContainer.innerHTML = '';
 
             if (historial.length === 0) {
-                historialContainer.innerHTML = `<p style="color: #666;">Aún no has realizado ningún pedido.</p>`;
+                historialContainer.innerHTML = `<p style="color: #666;">${t("cart_history_empty")}</p>`;
                 return;
             }
 
-            historial.reverse().forEach(pedido => {
+            historial.slice().reverse().forEach(pedido => {
                 let itemsHTML = "";
                 const productosAgrupados = agruparProductos(pedido.productos);
                 
                 productosAgrupados.forEach(prod => {
-                    let extras = (prod.extras && prod.extras.length > 0 && prod.extras[0] !== "") ? ` (Ingredientes: ${prod.extras.join(', ')})` : "";
+                    const extrasTraducidos = (prod.extras && prod.extras.length > 0 && prod.extras[0] !== "")
+                        ? prod.extras.map(traducirExtra).join(', ')
+                        : "";
+                    let extras = extrasTraducidos ? ` (${t("cart_ingredients_label")} ${extrasTraducidos})` : "";
                     const cantidadTexto = prod.cantidad > 1 ? ` x${prod.cantidad}` : "";
-                    itemsHTML += `<div>• ${prod.nombre}${cantidadTexto}${extras} - ${(prod.precioTotal * prod.cantidad).toFixed(2)} €</div>`;
+                    const nombreTraducido = traducirProducto(prod.nombre);
+                    itemsHTML += `<div>• ${nombreTraducido}${cantidadTexto}${extras} - ${(prod.precioTotal * prod.cantidad).toFixed(2)} €</div>`;
                 });
 
                 const cardHTML = `
                     <div class="history-card">
                         <div class="history-header">
-                            <span><strong>Pedido #${pedido.id}</strong></span>
+                            <span><strong>${t("cart_order_label")}${pedido.id}</strong></span>
                             <span>${pedido.fecha}</span>
                         </div>
                         <div class="history-items">${itemsHTML}</div>
-                        <div class="history-total">Total: ${pedido.total.toFixed(2)} €</div>
+                        <div class="history-total">${t("cart_history_total")} ${pedido.total.toFixed(2)} €</div>
                     </div>
                 `;
                 historialContainer.innerHTML += cardHTML;
@@ -234,11 +245,11 @@
         function tramitarPedido() {
             let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
             if (carrito.length === 0) {
-                alert("Tu carrito está vacío. Añade algún producto antes de tramitar.");
+                alert(t("cart_empty_alert"));
                 return;
             }
 
-            let mensaje = "¡Hola! Me gustaría realizar el siguiente pedido:\n\n";
+            let mensaje = `${t("cart_wa_greeting")}\n\n`;
             let total = 0;
             const carritoAgrupado = agruparProductos(carrito);
 
@@ -249,20 +260,24 @@
                 let extrasTexto = "";
                 if (producto.extras && producto.extras.length > 0 && producto.extras[0] !== "") {
                     // AQUÍ ESTÁ EL CAMBIO REAL PARA WHATSAPP: Solo paréntesis, sin la palabra "Ingredientes:"
-                    extrasTexto = ` (${producto.extras.join(', ')})`;
+                    const extrasTraducidos = producto.extras.map(traducirExtra).join(', ');
+                    extrasTexto = ` (${extrasTraducidos})`;
                 }
 
+                const nombreTraducido = traducirProducto(producto.nombre);
+
                 if (producto.cantidad > 1) {
-                    mensaje += `*${producto.cantidad}x* ${producto.nombre}${extrasTexto} - ${subtotalProd.toFixed(2)} €\n`;
+                    mensaje += `*${producto.cantidad}x* ${nombreTraducido}${extrasTexto} - ${subtotalProd.toFixed(2)} €\n`;
                 } else {
-                    mensaje += `1x ${producto.nombre}${extrasTexto} - ${subtotalProd.toFixed(2)} €\n`;
+                    mensaje += `1x ${nombreTraducido}${extrasTexto} - ${subtotalProd.toFixed(2)} €\n`;
                 }
             });
 
-            mensaje += `\n*TOTAL: ${total.toFixed(2)} €*`;
+            mensaje += `\n*${t("cart_wa_total")} ${total.toFixed(2)} €*`;
 
             let historial = JSON.parse(localStorage.getItem('HistorialPedidos')) || [];
-            const fechaActual = new Date().toLocaleString('es-ES');
+            const localeActual = obtenerIdiomaActual() === "en" ? "en-GB" : "es-ES";
+            const fechaActual = new Date().toLocaleString(localeActual);
             const nuevoPedido = {
                 id: Date.now().toString().slice(-4),
                 fecha: fechaActual,
@@ -281,10 +296,15 @@
             localStorage.removeItem('Carrito');
             renderizarCarrito();
             
-            alert("¡Pedido registrado! Se ha abierto WhatsApp para que lo envíes. Puedes consultar tu historial abajo.");
+            alert(t("cart_order_registered_alert"));
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            renderizarCarrito();
+            renderizarHistorial();
+        });
+
+        document.addEventListener('idiomaCambiado', () => {
             renderizarCarrito();
             renderizarHistorial();
         });
