@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Carrito - Mi Negocio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .cart-wrapper { max-width: 1000px; margin: 24px auto 0; padding: 0 16px; }
+        .cart-page { max-width: 1000px; margin: 14px auto 40px; padding: 0 16px; display: flex; gap: 28px; align-items: flex-start; min-height: 55vh; }
+        .cart-items-container { flex: 2; background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); min-width: 0; }
+        .cart-summary { flex: 1; background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: sticky; top: 88px; min-width: 0; }
+        .cart-header-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+        .cart-page h1 { font-size: 2rem; margin-bottom: 0; font-weight: 800; }
+        .btn-clear-cart { background: #ffe6e6; color: #E60012; border: 1px solid #ffcccc; padding: 10px 16px; min-height: 40px; border-radius: 20px; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s, transform 0.2s; }
+        .btn-clear-cart:hover { background: #ffcccc; transform: scale(1.02); }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid #eee; }
+        .cart-item:last-child { border-bottom: none; }
+        .item-info { min-width: 0; flex: 1; }
+        .item-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; word-break: break-word; }
+        .item-info p { font-size: 0.88rem; color: #666; word-break: break-word; }
+        .item-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        
+        .item-quantity { background-color: var(--amarillo); color: var(--texto-oscuro); padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; margin-left: 8px; white-space: nowrap; }
+        .item-price { font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
+        .btn-delete { background: #ffe6e6; color: #E60012; border: none; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; transition: background 0.3s; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .btn-delete:hover { background: #ffcccc; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 1.05rem; color: #666; }
+        .summary-total { display: flex; justify-content: space-between; margin-top: 18px; padding-top: 18px; border-top: 2px solid #eee; font-size: 1.4rem; font-weight: 800; color: var(--texto-oscuro); }
+        .btn-checkout { width: 100%; background-color: var(--amarillo); color: var(--texto-oscuro); border: none; padding: 15px; min-height: 50px; font-size: 1.1rem; font-weight: 700; border-radius: 30px; cursor: pointer; margin-top: 24px; transition: background 0.3s, transform 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-checkout:hover { background-color: var(--amarillo-hover); transform: scale(1.02); }
+        .empty-cart { text-align: center; padding: 44px 12px; color: #666; }
+        .empty-cart i { font-size: 2.8rem; color: #ddd; margin-bottom: 16px; }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; padding: 8px 4px; min-height: 38px; color: #555; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+        .back-link:hover { color: var(--texto-oscuro); }
+        
+        .cart-icon-wrapper { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+        .cart-badge { position: absolute; top: -6px; right: -8px; background-color: #E60012; color: white; font-size: 0.7rem; font-weight: bold; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        
+        .history-section { max-width: 1000px; margin: 40px auto 50px; padding: 0 16px; }
+        .history-section h2 { font-size: 1.65rem; margin-bottom: 16px; font-weight: 800; }
+        .history-card { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 16px; border-left: 5px solid var(--amarillo); }
+        .history-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 10px; color: #666; font-size: 0.88rem; }
+        .history-items { font-size: 0.96rem; margin-bottom: 10px; line-height: 1.6; word-break: break-word; }
+        .history-total { text-align: right; font-weight: 800; font-size: 1.15rem; color: var(--texto-oscuro); }
+
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 2000; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay.active { display: flex; }
+        .modal-card { background: #fff; border-radius: 20px; padding: 24px; max-width: 420px; width: 100%; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18); text-align: center; }
+        .modal-card h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 10px; color: var(--texto-oscuro); }
+        .modal-card p { font-size: 0.98rem; color: #666; margin-bottom: 22px; line-height: 1.5; }
+        .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .btn-modal-cancel { background: #f2f2f2; color: var(--texto-oscuro); border: none; padding: 12px 20px; min-height: 44px; border-radius: 25px; font-size: 0.98rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+        .btn-modal-cancel:hover { background: #e5e5e5; }
+        .btn-modal-confirm { background: #E60012; color: #fff; border: none; padding: 12px 22px; min-height: 44px; border-radius: 25px; font-size: 0.98rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, transform 0.2s; }
+        .btn-modal-confirm:hover { background: #c80010; transform: scale(1.02); }
+        
+        @media (max-width: 768px) { 
+            .cart-page { flex-direction: column; gap: 18px; } 
+            .cart-summary { position: static; width: 100%; } 
+            .cart-items-container { width: 100%; padding: 18px; }
+            .cart-page h1 { font-size: 1.65rem; }
+            .cart-item { flex-direction: column; align-items: stretch; gap: 10px; }
+            .item-actions { justify-content: space-between; }
+        }
+    </style>
+</head>
+<body data-page-title-key="cart_page_title">
+
+    <header class="header">
+        <div class="logo">
+            <a href="index.html"><img src="img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
+                <button type="button" data-lang-btn="es" onclick="cambiarIdioma('es')" style="background: none; border: 1px solid currentColor; border-radius: 6px; padding: 6px 10px; min-height: 36px; cursor: pointer; font-size: 0.8rem; color: inherit;">ES</button>
+                <button type="button" data-lang-btn="en" onclick="cambiarIdioma('en')" style="background: none; border: 1px solid currentColor; border-radius: 6px; padding: 6px 10px; min-height: 36px; cursor: pointer; font-size: 0.8rem; color: inherit;">EN</button>
+            </div>
+            <a href="#" aria-label="Ubicación"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline" data-i18n="nav_account">Mi Cuenta</a>
+            <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
+            
+            <a href="carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+            
+            <a href="#" aria-label="Menú"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <div class="cart-wrapper">
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="cart_back_shopping">Seguir comprando</span></a>
+    </div>
+
+    <section class="cart-page">
+        <div class="cart-items-container">
+            <div class="cart-header-row">
+                <h1 data-i18n="cart_heading">Tu Carrito</h1>
+                <button type="button" class="btn-clear-cart" id="btn-vaciar-carrito" onclick="abrirModalVaciarCarrito()">
+                    <i class="fa-solid fa-trash-can"></i> <span data-i18n="cart_clear_btn">Vaciar carrito</span>
+                </button>
+            </div>
+            <div id="lista-carrito"></div>
+        </div>
+
+        <div class="cart-summary">
+            <h2 data-i18n="cart_summary_title">Resumen del Pedido</h2>
+            <div style="margin-top: 20px;">
+                <div class="summary-row">
+                    <span data-i18n="cart_subtotal_label">Subtotal</span>
+                    <span id="subtotal">0.00 €</span>
+                </div>
+                <div class="summary-row">
+                    <span data-i18n="cart_shipping_label">Envío</span>
+                    <span data-i18n="cart_shipping_free">Gratis</span>
+                </div>
+                <div class="summary-total">
+                    <span data-i18n="cart_total_label">Total</span>
+                    <span id="total">0.00 €</span>
+                </div>
+            </div>
+            <button type="button" class="btn-checkout" onclick="tramitarPedido()">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i> <span data-i18n="cart_whatsapp_btn">Pedir por WhatsApp</span>
+            </button>
+        </div>
+    </section>
+
+    <section class="history-section">
+        <h2 data-i18n="cart_history_title">Historial de Pedidos</h2>
+        <div id="historial-pedidos"></div>
+    </section>
+
+    <div class="modal-overlay" id="modal-vaciar-carrito" onclick="cerrarModalFondo(event)">
+        <div class="modal-card">
+            <h3 data-i18n="cart_clear_btn">Vaciar carrito</h3>
+            <p data-i18n="cart_clear_confirm">¿Seguro que quieres vaciar todo el carrito?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-cancel" onclick="cerrarModalVaciarCarrito()" data-i18n="cart_cancel_btn">Cancelar</button>
+                <button type="button" class="btn-modal-confirm" onclick="confirmarVaciarCarrito()">
+                    <i class="fa-solid fa-trash-can"></i> <span data-i18n="cart_clear_btn">Vaciar carrito</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">© 2026 Mi Negocio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="idioma.js"></script>
+    <script>
+        const TELEFONO_WHATSAPP = "34652399666";
+
+        function actualizarContadorCarrito() {
+            const badge = document.getElementById('cart-count');
+            const carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            if (badge) {
+                badge.textContent = carrito.length;
+            }
+            const btnVaciar = document.getElementById('btn-vaciar-carrito');
+            if (btnVaciar) {
+                btnVaciar.style.display = carrito.length > 0 ? 'inline-flex' : 'none';
+            }
+        }
+
+        function abrirModalVaciarCarrito() {
+            const carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            if (carrito.length === 0) return;
+            document.getElementById('modal-vaciar-carrito').classList.add('active');
+        }
+
+        function cerrarModalVaciarCarrito() {
+            document.getElementById('modal-vaciar-carrito').classList.remove('active');
+        }
+
+        function cerrarModalFondo(event) {
+            if (event.target.id === 'modal-vaciar-carrito') {
+                cerrarModalVaciarCarrito();
+            }
+        }
+
+        function confirmarVaciarCarrito() {
+            localStorage.removeItem('Carrito');
+            cerrarModalVaciarCarrito();
+            renderizarCarrito();
+        }
+
+        function agruparProductos(listaProductos) {
+            const agrupados = {};
+            listaProductos.forEach(prod => {
+                const extrasKey = prod.extras ? prod.extras.slice().sort().join(',') : "";
+                const clave = `${prod.nombre}-${extrasKey}-${prod.precioTotal}`;
+                if (agrupados[clave]) {
+                    agrupados[clave].cantidad += 1;
+                } else {
+                    agrupados[clave] = { ...prod, cantidad: 1 };
+                }
+            });
+            return Object.values(agrupados);
+        }
+
+        function renderizarCarrito() {
+            const listaCarrito = document.getElementById('lista-carrito');
+            const subtotalElement = document.getElementById('subtotal');
+            const totalElement = document.getElementById('total');
+            
+            const carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            listaCarrito.innerHTML = '';
+            
+            if (carrito.length === 0) {
+                listaCarrito.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>${t("cart_empty_msg")}</p>
+                        <a href="index.html" class="btn-yellow" style="display: inline-block; margin-top: 20px; text-decoration: none;">${t("cart_back_to_menu")}</a>
+                    </div>
+                `;
+                subtotalElement.textContent = '0.00 €';
+                totalElement.textContent = '0.00 €';
+                actualizarContadorCarrito();
+                return;
+            }
+
+            let total = 0;
+            const carritoAgrupado = agruparProductos(carrito);
+
+            carritoAgrupado.forEach((producto) => {
+                total += producto.precioTotal * producto.cantidad;
+                let extrasTexto = "";
+                if (producto.extras && producto.extras.length > 0 && producto.extras[0] !== "") {
+                    const extrasTraducidos = producto.extras.map(traducirExtra).join(', ');
+                    extrasTexto = `<p>${t("cart_ingredients_label")} ${extrasTraducidos}</p>`;
+                }
+                const cantidadTexto = producto.cantidad > 1 ? `<span class="item-quantity">x${producto.cantidad}</span>` : "";
+                const nombreTraducido = traducirProducto(producto.nombre);
+                const extrasRaw = encodeURIComponent(producto.extras ? producto.extras.join(',') : '');
+                const nombreRaw = encodeURIComponent(producto.nombre);
+                const itemHTML = `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h3>${nombreTraducido} ${cantidadTexto}</h3>
+                            ${extrasTexto}
+                        </div>
+                        <div class="item-actions">
+                            <div class="item-price">${(producto.precioTotal * producto.cantidad).toFixed(2)} €</div>
+                            <button type="button" class="btn-delete" aria-label="Eliminar" onclick="eliminarProductoAgrupado(decodeURIComponent('${nombreRaw}'), decodeURIComponent('${extrasRaw}'))">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listaCarrito.innerHTML += itemHTML;
+            });
+
+            subtotalElement.textContent = total.toFixed(2) + ' €';
+            totalElement.textContent = total.toFixed(2) + ' €';
+            actualizarContadorCarrito();
+        }
+
+        function eliminarProductoAgrupado(nombre, extrasString) {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            carrito = carrito.filter(prod => {
+                const prodExtras = prod.extras ? prod.extras.slice().sort().join(',') : "";
+                return !(prod.nombre === nombre && prodExtras === extrasString);
+            });
+            localStorage.setItem('Carrito', JSON.stringify(carrito));
+            renderizarCarrito();
+        }
+
+        function renderizarHistorial() {
+            const historialContainer = document.getElementById('historial-pedidos');
+            const historial = JSON.parse(localStorage.getItem('HistorialPedidos')) || [];
+            historialContainer.innerHTML = '';
+
+            if (historial.length === 0) {
+                historialContainer.innerHTML = `<p style="color: #666;">${t("cart_history_empty")}</p>`;
+                return;
+            }
+
+            historial.slice().reverse().forEach(pedido => {
+                let itemsHTML = "";
+                const productosAgrupados = agruparProductos(pedido.productos);
+                
+                productosAgrupados.forEach(prod => {
+                    const extrasTraducidos = (prod.extras && prod.extras.length > 0 && prod.extras[0] !== "")
+                        ? prod.extras.map(traducirExtra).join(', ')
+                        : "";
+                    const extras = extrasTraducidos ? ` (${t("cart_ingredients_label")} ${extrasTraducidos})` : "";
+                    const cantidadTexto = prod.cantidad > 1 ? ` x${prod.cantidad}` : "";
+                    const nombreTraducido = traducirProducto(prod.nombre);
+                    itemsHTML += `<div>• ${nombreTraducido}${cantidadTexto}${extras} - ${(prod.precioTotal * prod.cantidad).toFixed(2)} €</div>`;
+                });
+
+                const cardHTML = `
+                    <div class="history-card">
+                        <div class="history-header">
+                            <span><strong>${t("cart_order_label")}${pedido.id}</strong></span>
+                            <span>${pedido.fecha}</span>
+                        </div>
+                        <div class="history-items">${itemsHTML}</div>
+                        <div class="history-total">${t("cart_history_total")} ${pedido.total.toFixed(2)} €</div>
+                    </div>
+                `;
+                historialContainer.innerHTML += cardHTML;
+            });
+        }
+
+        function tramitarPedido() {
+            const carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            if (carrito.length === 0) {
+                alert(t("cart_empty_alert"));
+                return;
+            }
+
+            let mensaje = `${t("cart_wa_greeting")}\n\n`;
+            let total = 0;
+            const carritoAgrupado = agruparProductos(carrito);
+
+            carritoAgrupado.forEach((producto) => {
+                const subtotalProd = producto.precioTotal * producto.cantidad;
+                total += subtotalProd;
+                
+                let extrasTexto = "";
+                if (producto.extras && producto.extras.length > 0 && producto.extras[0] !== "") {
+                    const extrasTraducidos = producto.extras.map(traducirExtra).join(', ');
+                    extrasTexto = ` (${extrasTraducidos})`;
+                }
+
+                const nombreTraducido = traducirProducto(producto.nombre);
+
+                if (producto.cantidad > 1) {
+                    mensaje += `*${producto.cantidad}x* ${nombreTraducido}${extrasTexto} - ${subtotalProd.toFixed(2)} €\n`;
+                } else {
+                    mensaje += `1x ${nombreTraducido}${extrasTexto} - ${subtotalProd.toFixed(2)} €\n`;
+                }
+            });
+
+            mensaje += `\n*${t("cart_wa_total")} ${total.toFixed(2)} €*`;
+
+            const historial = JSON.parse(localStorage.getItem('HistorialPedidos')) || [];
+            const localeActual = obtenerIdiomaActual() === "en" ? "en-GB" : "es-ES";
+            const fechaActual = new Date().toLocaleString(localeActual);
+            const nuevoPedido = {
+                id: Date.now().toString().slice(-4),
+                fecha: fechaActual,
+                productos: carrito, 
+                total: total
+            };
+            historial.push(nuevoPedido);
+            localStorage.setItem('HistorialPedidos', JSON.stringify(historial));
+
+            renderizarHistorial();
+
+            const mensajeCodificado = encodeURIComponent(mensaje);
+            const urlWhatsApp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${mensajeCodificado}`;
+            window.open(urlWhatsApp, '_blank');
+
+            localStorage.removeItem('Carrito');
+            renderizarCarrito();
+            
+            alert(t("cart_order_registered_alert"));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarCarrito();
+            renderizarHistorial();
+        });
+
+        document.addEventListener('idiomaCambiado', () => {
+            renderizarCarrito();
+            renderizarHistorial();
+        });
+    </script>
+</body>
+</html>
