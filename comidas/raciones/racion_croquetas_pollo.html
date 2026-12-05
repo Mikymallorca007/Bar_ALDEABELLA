@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ración de Croquetas de Pollo - Mi Negocio</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .product-page { max-width: 1000px; margin: 40px auto; padding: 0 20px; display: flex; gap: 40px; align-items: stretch; }
+        .product-image-container { flex: 1; background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; position: sticky; top: 20px; min-height: 400px; display: flex; justify-content: center; align-items: center; }
+        .product-image-container img { max-width: 100%; max-height: 500px; object-fit: contain; border-radius: 15px; display: block; }
+        .product-details { flex: 1; background: #fff; border-radius: 20px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .product-details h1 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 800; }
+        .product-details h2 { font-size: 1.2rem; color: #666; margin-bottom: 25px; font-weight: 400; }
+
+        .price-display { font-size: 2rem; font-weight: 800; margin: 20px 0; color: var(--texto-oscuro); }
+        .btn-add-cart { width: 100%; background-color: var(--amarillo); color: var(--texto-oscuro); border: none; padding: 15px; font-size: 1.2rem; font-weight: 700; border-radius: 30px; cursor: pointer; transition: background 0.3s, transform 0.2s; }
+        .btn-add-cart:hover { background-color: var(--amarillo-hover); transform: scale(1.02); }
+        .btn-add-cart:disabled { background-color: #ccc; cursor: not-allowed; transform: none; }
+
+        .cart-indicator {
+            display: none;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #cce5ff;
+        }
+        .cart-indicator-title {
+            font-weight: bold;
+            color: #004085;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .cart-indicator ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #333;
+        }
+        .cart-indicator li {
+            margin-bottom: 4px;
+        }
+
+        .back-link { display: inline-block; margin-bottom: 20px; color: #666; text-decoration: none; font-weight: 600; }
+        .back-link:hover { color: var(--texto-oscuro); }
+
+        .cart-icon-wrapper { position: relative; display: inline-block; }
+        .cart-badge { position: absolute; top: -8px; right: -8px; background-color: #E60012; color: white; font-size: 0.7rem; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+        @media (max-width: 768px) { 
+            .product-page { flex-direction: column; } 
+            .product-image-container { position: static; width: 100%; min-height: 300px; } 
+        }
+    </style>
+</head>
+<body data-page-title-key="portion_croquettes_page_title">
+
+    <header class="header">
+        <div class="logo">
+            <a href="../../index.html"><img src="../../img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
+                <button type="button" data-lang-btn="es" onclick="cambiarIdioma('es')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">ES</button>
+                <button type="button" data-lang-btn="en" onclick="cambiarIdioma('en')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">EN</button>
+            </div>
+            <a href="#"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline" data-i18n="nav_account">Mi Cuenta</a>
+            <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
+            
+            <a href="../../carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+
+            <a href="#"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <section class="product-page">
+        <div style="width: 100%; text-align: left; position: absolute; top: 120px; left: 20px;">
+            <a href="../raciones.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="portion_back">Volver a Raciones</span></a>
+        </div>
+
+        <div class="product-image-container">
+            <img src="racion_croquetas_pollo.jpg" alt="Ración de Croquetas de Pollo" data-i18n-alt="portion_croquettes_name">
+        </div>
+
+        <div class="product-details">
+            <h1 data-i18n="portion_croquettes_name">Ración de Croquetas de Pollo</h1>
+            <h2 data-i18n="portion_croquettes_subtitle">Ración de 8 croquetas de pollo cremosas y crujientes.</h2>
+
+            <div class="price-display" id="precioTotal">5.00 €</div>
+
+            <button class="btn-add-cart" id="btnCarrito" onclick="agregarAlCarrito()" data-i18n="portion_add_btn">Añadir al Carrito</button>
+            
+            <div class="cart-indicator" id="indicadorCarrito">
+                <span class="cart-indicator-title" data-i18n="portion_in_cart_title">Ya tienes en tu carrito:</span>
+                <ul id="listaDetalleCarrito"></ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">© 2026 Mi Negocio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../../idioma.js"></script>
+    <script>
+        const PRECIO_BASE = 5.00;
+
+        function actualizarContadorCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            document.getElementById('cart-count').textContent = carrito.length;
+        }
+
+        function verificarDetalleEnCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            const indicador = document.getElementById('indicadorCarrito');
+            const listaDetalle = document.getElementById('listaDetalleCarrito');
+            const btn = document.getElementById('btnCarrito');
+
+            const misRaciones = carrito.filter(p =>
+                p.nombre === "Ración de Croquetas de Pollo" ||
+                p.nombre === "Chicken Croquettes Portion"
+            );
+
+            if (misRaciones.length > 0) {
+                indicador.style.display = 'block';
+                btn.textContent = t("portion_add_btn");
+
+                const agrupados = {};
+                misRaciones.forEach(prod => {
+                    const extrasLimpios = (prod.extras || []).filter(e => e && e.trim() !== "");
+                    const clave = extrasLimpios.length > 0 ? extrasLimpios.slice().sort().join(', ') : "__SIN_EXTRAS__";
+                    agrupados[clave] = (agrupados[clave] || 0) + 1;
+                });
+
+                listaDetalle.innerHTML = '';
+                for (const [combinacion, cantidad] of Object.entries(agrupados)) {
+                    const textoComb = (combinacion === "__SIN_EXTRAS__")
+                        ? t("portion_standard")
+                        : combinacion.split(', ').map(traducirExtra).join(', ');
+                    listaDetalle.innerHTML += `<li><strong>${cantidad}x</strong> ${t("portion_croquettes_name")} (${textoComb})</li>`;
+                }
+            } else {
+                indicador.style.display = 'none';
+                btn.textContent = t("portion_add_btn");
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            actualizarContadorCarrito();
+            verificarDetalleEnCarrito();
+            calcularPrecio();
+        });
+
+        document.addEventListener('idiomaCambiado', () => {
+            verificarDetalleEnCarrito();
+            calcularPrecio();
+        });
+
+        function calcularPrecio() {
+            document.getElementById("precioTotal").textContent = PRECIO_BASE.toFixed(2) + " €";
+        }
+
+        function agregarAlCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            let producto = {
+                nombre: "Ración de Croquetas de Pollo",
+                extras: [],
+                precioBase: PRECIO_BASE,
+                precioTotal: PRECIO_BASE
+            };
+
+            carrito.push(producto);
+            localStorage.setItem('Carrito', JSON.stringify(carrito));
+
+            actualizarContadorCarrito();
+            verificarDetalleEnCarrito();
+
+            const btn = document.getElementById("btnCarrito");
+            btn.textContent = t("portion_added_btn");
+            btn.style.backgroundColor = "#4CAF50";
+            btn.style.color = "white";
+
+            setTimeout(() => {
+                verificarDetalleEnCarrito();
+                btn.style.backgroundColor = "var(--amarillo)";
+                btn.style.color = "var(--texto-oscuro)";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Raciones - Mi Negocio</title>
-    <link rel="stylesheet" data-site-css="styles.css">
+    <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -26,12 +26,12 @@
         }
     </style>
 </head>
-<body data-page-title-key="portions_page_title" data-subfolder="raciones">
+<body data-page-title-key="portions_page_title">
 
     <!-- HEADER / BARRA DE NAVEGACIÓN -->
     <header class="header">
         <div class="logo">
-            <a data-site-link="index.html"><img data-site-img="img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
+            <a href="../index.html"><img src="../img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
         </div>
         <nav class="nav-icons">
             <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
@@ -43,7 +43,7 @@
             <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
             
             <!-- ICONO DEL CARRITO CON CONTADOR -->
-            <a data-site-link="carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+            <a href="../carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span class="cart-badge" id="cart-count">0</span>
             </a>
@@ -57,64 +57,64 @@
         <h2 data-i18n="portions_heading">Raciones</h2>
         <p class="subtitle" data-i18n="portions_subtitle">Elige tu favorita y disfruta de un bocado delicioso.</p>
         
-        <a data-site-link="categorias/cat-comidas.html" style="display: inline-block; margin-bottom: 30px; color: #666; text-decoration: none;">
+        <a href="../categorias/cat_comidas.html" style="display: inline-block; margin-bottom: 30px; color: #666; text-decoration: none;">
             <i class="fa-solid fa-arrow-left"></i> <span data-i18n="portions_back">Volver a Comidas</span>
         </a>
 
         <div class="categories-grid" style="margin-top: 20px;">
             
             <!-- 1. Patatas -->
-            <a data-sub-link="racion-patatas.html" style="text-decoration: none; color: inherit;">
+            <a href="raciones/racion_patatas.html" style="text-decoration: none; color: inherit;">
                 <div class="category-card">
-                    <img data-sub-img="racion-patatas.jpg" alt="Patatas" data-i18n-alt="portion_fries">
+                    <img src="raciones/racion_patatas.jpg" alt="Patatas" data-i18n-alt="portion_fries">
                     <h3 data-i18n="portion_fries">Patatas</h3>
                 </div>
             </a>
 
             <!-- 2. Nuggets -->
-            <a data-sub-link="racion-nuggets.html" style="text-decoration: none; color: inherit;">
+            <a href="raciones/racion_nuggets.html" style="text-decoration: none; color: inherit;">
                 <div class="category-card">
-                    <img data-sub-img="racion-nuggets.jpg" alt="Nuggets" data-i18n-alt="portion_nuggets">
+                    <img src="raciones/racion_nuggets.jpg" alt="Nuggets" data-i18n-alt="portion_nuggets">
                     <h3 data-i18n="portion_nuggets">Nuggets</h3>
                 </div>
             </a>
 
             <!-- 3. Alitas de Pollo -->
-            <a data-sub-link="racion-alitas-pollo.html" style="text-decoration: none; color: inherit;">
+            <a href="raciones/racion_alitas_pollo.html" style="text-decoration: none; color: inherit;">
                 <div class="category-card">
-                    <img data-sub-img="racion-alitas-pollo.jpg" alt="Alitas de Pollo" data-i18n-alt="portion_wings">
+                    <img src="raciones/racion_alitas_pollo.jpg" alt="Alitas de Pollo" data-i18n-alt="portion_wings">
                     <h3 data-i18n="portion_wings">Alitas de Pollo</h3>
                 </div>
             </a>
 
             <!-- 4. Alitas de Pollo Picantes -->
-            <a data-sub-link="racion-alitas-pollo-picante.html" style="text-decoration: none; color: inherit;">
+            <a href="raciones/racion_alitas_pollo_picante.html" style="text-decoration: none; color: inherit;">
                 <div class="category-card">
-                    <img data-sub-img="racion-alitas-pollo-picante.jpg" alt="Alitas de Pollo Picantes" data-i18n-alt="portion_spicy_wings">
+                    <img src="raciones/racion_alitas_pollo_picante.jpg" alt="Alitas de Pollo Picantes" data-i18n-alt="portion_spicy_wings">
                     <h3 data-i18n="portion_spicy_wings">Alitas de Pollo Picantes</h3>
                 </div>
             </a>
 
             <!-- 5. Aros de Cebolla -->
-            <a data-sub-link="racion-aros-cebolla.html" style="text-decoration: none; color: inherit;">
+            <a href="raciones/racion_aros_cebolla.html" style="text-decoration: none; color: inherit;">
                 <div class="category-card">
-                    <img data-sub-img="racion-aros-cebolla.jpg" alt="Aros de Cebolla" data-i18n-alt="portion_onion_rings">
+                    <img src="raciones/racion_aros_cebolla.jpg" alt="Aros de Cebolla" data-i18n-alt="portion_onion_rings">
                     <h3 data-i18n="portion_onion_rings">Aros de Cebolla</h3>
                 </div>
             </a>
 
             <!-- 6. Croquetas de Pollo -->
-            <a data-sub-link="racion-croquetas-pollo.html" style="text-decoration: none; color: inherit;">
+            <a href="raciones/racion_croquetas_pollo.html" style="text-decoration: none; color: inherit;">
                 <div class="category-card">
-                    <img data-sub-img="racion-croquetas-pollo.jpg" alt="Croquetas de Pollo" data-i18n-alt="portion_croquettes">
+                    <img src="raciones/racion_croquetas_pollo.jpg" alt="Croquetas de Pollo" data-i18n-alt="portion_croquettes">
                     <h3 data-i18n="portion_croquettes">Croquetas de Pollo</h3>
                 </div>
             </a>
 
             <!-- 7. Gambas Empanadas -->
-            <a data-sub-link="racion-gambas-empanadas.html" style="text-decoration: none; color: inherit;">
+            <a href="raciones/racion_gambas_empanadas.html" style="text-decoration: none; color: inherit;">
                 <div class="category-card">
-                    <img data-sub-img="racion-gambas-empanadas.jpg" alt="Gambas Empanadas" data-i18n-alt="portion_prawns">
+                    <img src="raciones/racion_gambas_empanadas.jpg" alt="Gambas Empanadas" data-i18n-alt="portion_prawns">
                     <h3 data-i18n="portion_prawns">Gambas Empanadas</h3>
                 </div>
             </a>
@@ -129,49 +129,8 @@
         </div>
     </footer>
 
-    <!-- RESOLUCIÓN DINÁMICA DE RUTAS Y CONTADOR DEL CARRITO -->
+    <script src="../idioma.js"></script>
     <script>
-        (function resolverRutasRaciones() {
-            const partes = decodeURIComponent(window.location.pathname).split("/").filter(Boolean);
-            partes.pop();
-
-            const idxRaiz = partes.findIndex(p => /^Bar_ALDEABELLA-main/i.test(p) && p !== "Bar_ALDEABELLA-main");
-            const nivelesSubir = idxRaiz >= 0 ? (partes.length - 1 - idxRaiz) : 1;
-            const prefix = nivelesSubir > 0 ? "../".repeat(nivelesSubir) : "./";
-            const subfolder = (document.body.getAttribute("data-subfolder") || "raciones").replace(/^\/+|\/+$/g, "");
-
-            window.RUTAS_APP = {
-                prefix,
-                subfolder,
-                resolver(rutaRelativa) {
-                    return this.prefix + String(rutaRelativa || "").replace(/^\/+/, "");
-                },
-                resolverSub(archivo) {
-                    return "./" + this.subfolder + "/" + String(archivo || "").replace(/^\/+/, "");
-                }
-            };
-
-            document.querySelectorAll("[data-site-css]").forEach(el => {
-                el.href = window.RUTAS_APP.resolver(el.getAttribute("data-site-css"));
-            });
-            document.querySelectorAll("[data-site-link]").forEach(el => {
-                el.href = window.RUTAS_APP.resolver(el.getAttribute("data-site-link"));
-            });
-            document.querySelectorAll("[data-site-img]").forEach(el => {
-                el.src = window.RUTAS_APP.resolver(el.getAttribute("data-site-img"));
-            });
-            document.querySelectorAll("[data-sub-link]").forEach(el => {
-                el.href = window.RUTAS_APP.resolverSub(el.getAttribute("data-sub-link"));
-            });
-            document.querySelectorAll("[data-sub-img]").forEach(el => {
-                el.src = window.RUTAS_APP.resolverSub(el.getAttribute("data-sub-img"));
-            });
-
-            const langScript = document.createElement("script");
-            langScript.src = window.RUTAS_APP.resolver("idioma.js");
-            document.body.appendChild(langScript);
-        })();
-
         function actualizarContadorCarrito() {
             let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
             document.getElementById('cart-count').textContent = carrito.length;
