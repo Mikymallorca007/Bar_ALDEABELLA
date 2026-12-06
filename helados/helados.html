@@ -129,6 +129,14 @@
             object-fit: contain;
             border-radius: 14px;
             display: block;
+            transition: filter 0.25s ease, opacity 0.25s ease;
+        }
+
+        /* Imagen en blanco y negro cuando el helado está sin stock */
+        .icecream-card.out-of-stock .icecream-img-box img,
+        .icecream-img-box img.img-sin-stock {
+            filter: grayscale(100%) contrast(0.95);
+            opacity: 0.72;
         }
 
         .icecream-name {
@@ -331,8 +339,7 @@
         }
 
         function obtenerRutaImagen(item) {
-            const carpeta = tieneStock(item) ? "Helados_Si" : "Helados_No";
-            return `${carpeta}/${item.imagen}`;
+            return `Helados_Si/${item.imagen}`;
         }
 
         function actualizarContadorCarrito() {
@@ -369,10 +376,11 @@
                 };
 
                 const rutaImg = obtenerRutaImagen(item);
+                const claseImgStock = enStock ? "" : ' class="img-sin-stock"';
 
                 card.innerHTML = `
                     <div class="icecream-img-box">
-                        <img src="${rutaImg}" alt="${item.nombre}">
+                        <img src="${rutaImg}" alt="${item.nombre}"${claseImgStock}>
                     </div>
                     <div class="icecream-name">${item.nombre}</div>
                     <div class="icecream-price">${Number(item.precio).toFixed(2)} €</div>
