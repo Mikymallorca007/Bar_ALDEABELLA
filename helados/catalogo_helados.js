@@ -25,7 +25,7 @@ window.CATALOGO_HELADOS = [
         "nombre": "Ben&Jerry Cookie Dough",
         "precio": 3.0,
         "imagen": "Ben&Jerry Cookie Dough.jpg",
-        "sinStock": false
+        "sinStock": true
     },
     {
         "id": "cornetto_go",
