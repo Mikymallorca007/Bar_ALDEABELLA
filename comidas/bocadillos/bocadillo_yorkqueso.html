@@ -23,6 +23,9 @@
         .extras-list label:hover { background: #f0f0f0; }
         .extras-list input[type="checkbox"] { margin-right: 12px; width: 22px; height: 22px; accent-color: var(--amarillo); cursor: pointer; flex-shrink: 0; }
 
+        .combo-label { background-color: #fff8e1; border: 2px solid var(--amarillo); }
+        .combo-label:hover { background-color: #ffecb3; }
+
         .price-display { font-size: 1.85rem; font-weight: 800; margin: 18px 0; color: var(--texto-oscuro); }
         .btn-add-cart { width: 100%; background-color: var(--amarillo); color: var(--texto-oscuro); border: none; padding: 15px; min-height: 50px; font-size: 1.15rem; font-weight: 700; border-radius: 30px; cursor: pointer; transition: background 0.3s, transform 0.2s; }
         .btn-add-cart:hover { background-color: var(--amarillo-hover); transform: scale(1.02); }
@@ -132,8 +135,11 @@
 
                     <div class="extras-list">
                         <h3 style="margin-bottom: 12px;" data-i18n="bocadillo_choose_ing">Elige tus ingredientes:</h3>
-                        <label><input type="checkbox" id="Ham"> <span data-i18n="ing_jamon">Jamón</span></label>
-                        <label><input type="checkbox" id="Cheese"> <span data-i18n="ing_queso">Queso</span></label>
+                        <label id="label-ham"><input type="checkbox" id="Ham"> <span data-i18n="ing_jamon">Jamón</span></label>
+                        <label id="label-cheese"><input type="checkbox" id="Cheese"> <span data-i18n="ing_queso">Queso</span></label>
+                        <label id="label-combo" class="combo-label" style="display: none;">
+                            <input type="checkbox" id="ComboHC"> <strong data-i18n="yorkqueso_combo">Jamón y Queso</strong>
+                        </label>
                         <label><input type="checkbox" id="Onion"> <span data-i18n="ing_cebolla">Cebolla</span></label>
                         <label><input type="checkbox" id="Tomato"> <span data-i18n="ing_tomate">Tomate</span></label>
                     </div>
@@ -279,6 +285,26 @@
         }
 
         function calcularPrecio() {
+            const hamCheckbox = document.getElementById("Ham");
+            const cheeseCheckbox = document.getElementById("Cheese");
+            const comboCheckbox = document.getElementById("ComboHC");
+            const labelHam = document.getElementById("label-ham");
+            const labelCheese = document.getElementById("label-cheese");
+            const labelCombo = document.getElementById("label-combo");
+
+            if (labelCombo.style.display === "flex" && !comboCheckbox.checked) {
+                labelHam.style.display = "flex";
+                labelCheese.style.display = "flex";
+                labelCombo.style.display = "none";
+                hamCheckbox.checked = false;
+                cheeseCheckbox.checked = false;
+            } else if (hamCheckbox.checked && cheeseCheckbox.checked) {
+                labelHam.style.display = "none";
+                labelCheese.style.display = "none";
+                labelCombo.style.display = "flex";
+                comboCheckbox.checked = true;
+            }
+
             const keys = ["Ham", "Cheese", "Onion", "Tomato"];
             const seleccionadosArr = keys.filter(k => document.getElementById(k).checked);
             const clave = seleccionadosArr.join(",");
@@ -313,24 +339,30 @@
             document.querySelectorAll('.extras-list input[type="checkbox"]').forEach(cb => {
                 cb.checked = false;
             });
+            document.getElementById("label-ham").style.display = "flex";
+            document.getElementById("label-cheese").style.display = "flex";
+            document.getElementById("label-combo").style.display = "none";
             calcularPrecio();
         }
 
         function agregarAlCarrito() {
-            const mapaIngredientes = {
-                "Ham": "Jamón",
-                "Cheese": "Queso",
-                "Onion": "Cebolla",
-                "Tomato": "Tomate"
-            };
-
-            const seleccionadosArr = ["Ham", "Cheese", "Onion", "Tomato"].filter(k => document.getElementById(k).checked);
+            const keys = ["Ham", "Cheese", "Onion", "Tomato"];
+            const seleccionadosArr = keys.filter(k => document.getElementById(k).checked);
             if (seleccionadosArr.length === 0) return;
 
             const clave = seleccionadosArr.join(",");
             if (clave === "Onion" || clave === "Tomato" || clave === "Onion,Tomato") return;
 
-            const ingredientesSeleccionados = seleccionadosArr.map(k => mapaIngredientes[k]);
+            const ingredientesSeleccionados = [];
+            if (document.getElementById("ComboHC").checked) {
+                ingredientesSeleccionados.push("Jamón y Queso");
+            } else {
+                if (document.getElementById("Ham").checked) ingredientesSeleccionados.push("Jamón");
+                if (document.getElementById("Cheese").checked) ingredientesSeleccionados.push("Queso");
+            }
+            if (document.getElementById("Onion").checked) ingredientesSeleccionados.push("Cebolla");
+            if (document.getElementById("Tomato").checked) ingredientesSeleccionados.push("Tomate");
+
             const precioNumerico = parseFloat(document.getElementById("precioTotal").textContent.replace(" €", "")) || PRECIO_BASE;
 
             const carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
@@ -386,4 +418,3 @@
     </script>
 </body>
 </html>
-```[cite: 16]
