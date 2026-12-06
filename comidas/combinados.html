@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combinados - Mi Negocio</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .cart-icon-wrapper { position: relative; display: inline-block; }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #E60012;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body data-page-title-key="combinados_menu_page_title">
+
+    <!-- HEADER / BARRA DE NAVEGACIÓN -->
+    <header class="header">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
+                <button type="button" data-lang-btn="es" onclick="cambiarIdioma('es')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">ES</button>
+                <button type="button" data-lang-btn="en" onclick="cambiarIdioma('en')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">EN</button>
+            </div>
+            <a href="#"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline" data-i18n="nav_account">Mi Cuenta</a>
+            <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
+
+            <!-- ICONO DEL CARRITO CON CONTADOR -->
+            <a href="../carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+
+            <a href="#"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN DE COMBINADOS -->
+    <section class="menu-section" style="padding-top: 40px;">
+        <h2 data-i18n="combinados_menu_heading">Combinados</h2>
+        <p class="subtitle" data-i18n="combinados_menu_subtitle">Elige tu plato combinado con patatas y personalízalo a tu gusto.</p>
+
+           <a href="../categorias/cat_comidas.html" style="display: inline-block; margin-bottom: 30px; color: #666; text-decoration: none;">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="combinados_menu_back">Volver</span>
+        </a>
+
+        <div class="categories-grid" style="margin-top: 20px;">
+
+            <!-- 1. Pollo Curry Patatas -->
+            <a href="combinados/plato_pollo_curry_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_pollo_curry_patatas.jpg" alt="Pollo Curry con Patatas" data-i18n-alt="comb_chicken_curry">
+                    <h3 data-i18n="comb_chicken_curry">Pollo Curry con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 2. Medio Pollo Patatas -->
+            <a href="combinados/plato_medio_pollo_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_medio_pollo_patatas.jpg" alt="Medio Pollo con Patatas" data-i18n-alt="comb_half_chicken">
+                    <h3 data-i18n="comb_half_chicken">Medio Pollo con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 3. Pechuga Pollo Patatas -->
+            <a href="combinados/plato_pechuga_pollo_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_pechuga_pollo_patatas.jpg" alt="Pechuga de Pollo con Patatas" data-i18n-alt="comb_chicken_breast">
+                    <h3 data-i18n="comb_chicken_breast">Pechuga de Pollo con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 4. Pollo Panko Tiras Patatas -->
+            <a href="combinados/plato_pollo_panko_tiras_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_pollo_panko_tiras_patatas.jpg" alt="Tiras de Pollo Panko con Patatas" data-i18n-alt="comb_panko_strips">
+                    <h3 data-i18n="comb_panko_strips">Tiras de Pollo Panko con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 5. 6 Nuggets Patatas -->
+            <a href="combinados/plato_6_nuggets_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_6_nuggets_patatas.jpg" alt="6 Nuggets con Patatas" data-i18n-alt="comb_6_nuggets">
+                    <h3 data-i18n="comb_6_nuggets">6 Nuggets con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 6. Escalope Pollo Patatas -->
+            <a href="combinados/plato_escalope_pollo_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_escalope_pollo_patatas.jpg" alt="Escalope de Pollo con Patatas" data-i18n-alt="comb_chicken_schnitzel">
+                    <h3 data-i18n="comb_chicken_schnitzel">Escalope de Pollo con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 7. Pescado Patatas -->
+            <a href="combinados/plato_pescado_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_pescado_patatas.jpg" alt="Pescado con Patatas" data-i18n-alt="comb_fish">
+                    <h3 data-i18n="comb_fish">Pescado con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 8. Palitos Pescado Patatas -->
+            <a href="combinados/plato_palitos_pescado_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_palitos_pescado_patatas.jpg" alt="Palitos de Pescado con Patatas" data-i18n-alt="comb_fish_fingers">
+                    <h3 data-i18n="comb_fish_fingers">Palitos de Pescado con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 9. Lasaña Patatas -->
+            <a href="combinados/plato_lasaña_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_lasaña_patatas.jpg" alt="Lasaña con Patatas" data-i18n-alt="comb_lasagna">
+                    <h3 data-i18n="comb_lasagna">Lasaña con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 10. Espaguetis Boloñesa -->
+            <a href="combinados/plato_espaguetis_boloñesa.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_espaguetis_boloñesa.jpg" alt="Espaguetis Boloñesa" data-i18n-alt="comb_spaghetti_bolognese">
+                    <h3 data-i18n="comb_spaghetti_bolognese">Espaguetis Boloñesa</h3>
+                </div>
+            </a>
+
+            <!-- 11. Shepherd's Pie Patatas -->
+            <a href="combinados/plato_shephersds_pie_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_shephersds_pie_patatas.jpg" alt="Shepherd's Pie con Patatas" data-i18n-alt="comb_shepherds_pie">
+                    <h3 data-i18n="comb_shepherds_pie">Shepherd's Pie con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 12. Salchichas Patatas -->
+            <a href="combinados/plato_salchichas_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_salchichas_patatas.jpg" alt="Salchichas (2) con Patatas" data-i18n-alt="comb_sausages">
+                    <h3 data-i18n="comb_sausages">Salchichas (2) con Patatas</h3>
+                </div>
+            </a>
+
+            <!-- 13. Pollo Kiev Patatas -->
+            <a href="combinados/plato_pollo_kiev_patatas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="combinados/plato_pollo_kiev_patatas.jpg" alt="Pollo Kiev con Patatas" data-i18n-alt="comb_chicken_kiev">
+                    <h3 data-i18n="comb_chicken_kiev">Pollo Kiev con Patatas</h3>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">© 2026 BAR ALDEA BELLA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../idioma.js"></script>
+    <script>
+        function actualizarContadorCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            document.getElementById('cart-count').textContent = carrito.length;
+        }
+        document.addEventListener('DOMContentLoaded', actualizarContadorCarrito);
+    </script>
+</body>
+</html>

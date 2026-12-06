@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desayuno Nº 5 - Mi Negocio</title>
+    <link rel="stylesheet" data-site-css="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .page-wrapper { max-width: 1000px; margin: 20px auto 40px; padding: 0 16px; }
+        .top-back-bar { margin-bottom: 12px; text-align: left; }
+        .product-page { display: flex; gap: 28px; align-items: stretch; }
+        .product-image-container { flex: 1; background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; position: sticky; top: 88px; min-height: 360px; display: flex; justify-content: center; align-items: center; min-width: 0; }
+        .product-image-container img { max-width: 100%; max-height: 460px; object-fit: contain; border-radius: 15px; display: block; }
+        .product-details { flex: 1; background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); min-width: 0; }
+        .product-details h1 { font-size: 2.1rem; margin-bottom: 8px; font-weight: 800; }
+        .product-details h2 { font-size: 1.05rem; color: #666; margin-bottom: 22px; font-weight: 400; line-height: 1.45; }
+
+        .extras-list { margin-bottom: 24px; }
+        .extras-list label { display: flex; align-items: center; padding: 14px 14px; min-height: 48px; background: #f9f9f9; border-radius: 12px; margin-bottom: 10px; cursor: pointer; font-weight: 600; transition: all 0.25s ease; }
+        .extras-list label:hover { background: #f0f0f0; }
+        .extras-list input[type="checkbox"] { margin-right: 12px; width: 22px; height: 22px; accent-color: var(--amarillo); cursor: pointer; flex-shrink: 0; }
+
+        .price-display { font-size: 1.85rem; font-weight: 800; margin: 18px 0; color: var(--texto-oscuro); }
+        .btn-add-cart { width: 100%; background-color: var(--amarillo); color: var(--texto-oscuro); border: none; padding: 15px; min-height: 50px; font-size: 1.15rem; font-weight: 700; border-radius: 30px; cursor: pointer; transition: background 0.3s, transform 0.2s; }
+        .btn-add-cart:hover { background-color: var(--amarillo-hover); transform: scale(1.02); }
+        .btn-add-cart:disabled { background-color: #ccc; color: #666; cursor: not-allowed; transform: none; }
+
+        .cart-indicator {
+            display: none;
+            margin-top: 18px;
+            font-size: 0.95rem;
+            background: #f0f8ff;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #cce5ff;
+        }
+        .cart-indicator-title {
+            font-weight: bold;
+            color: #004085;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .cart-indicator ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #333;
+        }
+        .cart-indicator li {
+            margin-bottom: 4px;
+        }
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; padding: 8px 4px; min-height: 38px; color: #555; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+        .back-link:hover { color: var(--texto-oscuro); }
+
+        .cart-icon-wrapper { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+        .cart-badge { position: absolute; top: -6px; right: -8px; background-color: #E60012; color: white; font-size: 0.7rem; font-weight: bold; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+        #sending-image {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        @media (max-width: 768px) { 
+            .product-page { flex-direction: column; gap: 18px; } 
+            .product-image-container { position: static; width: 100%; min-height: 240px; padding: 14px; }
+            .product-image-container img { max-height: 240px; }
+            .product-details { padding: 18px; }
+            .product-details h1 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body data-page-title-key="breakfast_5_page_title" data-product-name="Desayuno Nº 5" data-category-page="comidas/desayunos.html" data-product-image="desayuno_n5.jpg">
+
+    <header class="header">
+        <div class="logo">
+            <a data-site-link="index.html"><img data-site-img="img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
+                <button type="button" data-lang-btn="es" onclick="cambiarIdioma('es')" style="background: none; border: 1px solid currentColor; border-radius: 6px; padding: 6px 10px; min-height: 36px; cursor: pointer; font-size: 0.8rem; color: inherit;">ES</button>
+                <button type="button" data-lang-btn="en" onclick="cambiarIdioma('en')" style="background: none; border: 1px solid currentColor; border-radius: 6px; padding: 6px 10px; min-height: 36px; cursor: pointer; font-size: 0.8rem; color: inherit;">EN</button>
+            </div>
+            <a href="#" aria-label="Ubicación"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline" data-i18n="nav_account">Mi Cuenta</a>
+            <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
+            
+            <a data-site-link="carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+
+            <a href="#"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="top-back-bar">
+            <a id="back-to-category" class="back-link"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="breakfast_back">Volver a Desayunos</span></a>
+        </div>
+
+        <section class="product-page">
+            <div class="product-image-container">
+                <img id="product-photo" alt="Desayuno Nº 5" data-i18n-alt="breakfast_5_name">
+            </div>
+
+            <div class="product-details">
+                <h1 data-i18n="breakfast_5_name">Desayuno Nº 5</h1>
+                <h2 data-i18n="breakfast_5_subtitle">Huevo, bacon, alubias y patatas. Personaliza tu desayuno con tus extras.</h2>
+
+                <div class="extras-list">
+                    <h3 style="margin-bottom: 14px;" data-i18n="breakfast_choose_extras">Elige tus ingredientes extra:</h3>
+                    <label><input type="checkbox" id="Blackpudding" value="0.50"> <span data-i18n="extra_blackpudding">Morcilla (Blackpudding)</span> <span style="margin-left:auto; color:#666;">+0.50€</span></label>
+                    <label><input type="checkbox" id="PotatoScone" value="0.50"> <span data-i18n="extra_potato_scone">Potato Scone</span> <span style="margin-left:auto; color:#666;">+0.50€</span></label>
+                    <label><input type="checkbox" id="ScrambledEgg" value="1.00"> <span data-i18n="extra_scrambled_egg">Huevo revuelto</span> <span style="margin-left:auto; color:#666;">+1.00€</span></label>
+                    <label><input type="checkbox" id="Toast1" value="0.90"> <span data-i18n="extra_toast_1">1 Tostada</span> <span style="margin-left:auto; color:#666;">+0.90€</span></label>
+                    <label><input type="checkbox" id="Toast2" value="1.50"> <span data-i18n="extra_toast_2">2 Tostadas</span> <span style="margin-left:auto; color:#666;">+1.50€</span></label>
+                </div>
+
+                <div class="price-display" id="precioTotal">5.50 €</div>
+
+                <button type="button" class="btn-add-cart" id="btnCarrito" onclick="agregarAlCarrito()" data-i18n="breakfast_add_btn">Añadir al Carrito</button>
+                
+                <div class="cart-indicator" id="indicadorCarrito">
+                    <span class="cart-indicator-title" data-i18n="breakfast_in_cart_title">Ya tienes en tu carrito:</span>
+                    <ul id="listaDetalleCarrito"></ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <img id="sending-image" data-site-img="Imagenes/Enviando a carrito.jpeg" alt="Enviando al carrito" />
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">© 2026 BAR ALDEA BELLA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function resolverRutasBase() {
+            const partes = decodeURIComponent(window.location.pathname).split("/").filter(Boolean);
+            partes.pop();
+
+            const idxRaiz = partes.findIndex(p => /^Bar_ALDEABELLA-main/i.test(p) && p !== "Bar_ALDEABELLA-main");
+            const nivelesSubir = idxRaiz >= 0 ? (partes.length - 1 - idxRaiz) : 2;
+            const prefix = nivelesSubir > 0 ? "../".repeat(nivelesSubir) : "./";
+
+            window.RUTAS_APP = {
+                prefix,
+                resolver(rutaRelativa) {
+                    return this.prefix + String(rutaRelativa || "").replace(/^\/+/, "");
+                }
+            };
+
+            document.querySelectorAll("[data-site-css]").forEach(el => {
+                el.href = window.RUTAS_APP.resolver(el.getAttribute("data-site-css"));
+            });
+            document.querySelectorAll("[data-site-link]").forEach(el => {
+                el.href = window.RUTAS_APP.resolver(el.getAttribute("data-site-link"));
+            });
+            document.querySelectorAll("[data-site-img]").forEach(el => {
+                el.src = window.RUTAS_APP.resolver(el.getAttribute("data-site-img"));
+            });
+
+            const backLink = document.getElementById("back-to-category");
+            const catPage = document.body.getAttribute("data-category-page");
+            if (backLink && catPage) {
+                backLink.href = window.RUTAS_APP.resolver(catPage);
+            }
+
+            const photoEl = document.getElementById("product-photo");
+            const photoFile = document.body.getAttribute("data-product-image");
+            if (photoEl && photoFile) {
+                photoEl.src = photoFile;
+            }
+
+            const langScript = document.createElement("script");
+            langScript.src = window.RUTAS_APP.resolver("idioma.js");
+            document.body.appendChild(langScript);
+        })();
+    </script>
+    <script>
+        const PRECIO_BASE = 5.50;
+        let showingAddedState = false;
+
+        function actualizarContadorCarrito() {
+            const badge = document.getElementById('cart-count');
+            if (!badge) return;
+            const carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            badge.textContent = carrito.length;
+        }
+
+        function verificarDetalleEnCarrito() {
+            const carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            const indicador = document.getElementById('indicadorCarrito');
+            const listaDetalle = document.getElementById('listaDetalleCarrito');
+            const btn = document.getElementById('btnCarrito');
+
+            const misDesayunos = carrito.filter(p =>
+                p.nombre === "Desayuno Nº 5" ||
+                p.nombre === "Breakfast Nº5" ||
+                p.nombre === "Breakfast No.5"
+            );
+
+            if (misDesayunos.length > 0) {
+                indicador.style.display = 'block';
+                if (!showingAddedState) {
+                    btn.textContent = typeof t === "function" ? t("breakfast_add_another") : "Añadir otro";
+                }
+
+                const agrupados = {};
+                misDesayunos.forEach(prod => {
+                    const extrasLimpios = (prod.extras || []).filter(e => e && e.trim() !== "" && e !== "No extras");
+                    const clave = extrasLimpios.length > 0 ? extrasLimpios.slice().sort().join(', ') : "__SIN_EXTRAS__";
+                    agrupados[clave] = (agrupados[clave] || 0) + 1;
+                });
+
+                listaDetalle.innerHTML = '';
+                for (const [combinacion, cantidad] of Object.entries(agrupados)) {
+                    const textoComb = (combinacion === "__SIN_EXTRAS__")
+                        ? (typeof t === "function" ? t("breakfast_no_extras") : "Sin extras")
+                        : combinacion.split(', ').map(e => typeof traducirExtra === "function" ? traducirExtra(e) : e).join(', ');
+                    const prefijoCon = typeof t === "function" ? t("breakfast_with") : "con";
+                    listaDetalle.innerHTML += `<li><strong>${cantidad}x</strong> ${prefijoCon} ${textoComb}</li>`;
+                }
+            } else {
+                indicador.style.display = 'none';
+                if (!showingAddedState) {
+                    btn.textContent = typeof t === "function" ? t("breakfast_add_btn") : "Añadir al Carrito";
+                }
+            }
+        }
+
+        function calcularPrecio() {
+            let precioExtras = 0;
+
+            document.querySelectorAll(".extras-list input[type=checkbox]:checked").forEach(checkbox => {
+                precioExtras += parseFloat(checkbox.value) || 0;
+            });
+
+            const precioTotal = PRECIO_BASE + precioExtras;
+            document.getElementById("precioTotal").textContent = precioTotal.toFixed(2) + " €";
+        }
+
+        function mostrarImagenEnvio() {
+            const sendingImage = document.getElementById("sending-image");
+            if (!sendingImage) return;
+            sendingImage.style.display = "block";
+            setTimeout(() => {
+                sendingImage.style.display = "none";
+            }, 1000);
+        }
+
+        function limpiarSeleccion() {
+            document.querySelectorAll(".extras-list input[type=checkbox]").forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            calcularPrecio();
+        }
+
+        function agregarAlCarrito() {
+            const ingredientesSeleccionados = [];
+            if (document.getElementById("Blackpudding").checked) ingredientesSeleccionados.push("Blackpudding");
+            if (document.getElementById("PotatoScone").checked) ingredientesSeleccionados.push("Potato Scone");
+            if (document.getElementById("ScrambledEgg").checked) ingredientesSeleccionados.push("Scrambled egg");
+            if (document.getElementById("Toast1").checked) ingredientesSeleccionados.push("1 Toast Mat.");
+            if (document.getElementById("Toast2").checked) ingredientesSeleccionados.push("2 Toasts Mat.");
+
+            const precioNumerico = parseFloat(document.getElementById("precioTotal").textContent.replace(" €", "")) || PRECIO_BASE;
+
+            const carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            const producto = {
+                nombre: "Desayuno Nº 5",
+                extras: ingredientesSeleccionados,
+                precioBase: PRECIO_BASE,
+                precioTotal: precioNumerico
+            };
+
+            carrito.push(producto);
+            localStorage.setItem('Carrito', JSON.stringify(carrito));
+
+            actualizarContadorCarrito();
+            verificarDetalleEnCarrito();
+            mostrarImagenEnvio();
+            limpiarSeleccion();
+
+            const btn = document.getElementById("btnCarrito");
+            showingAddedState = true;
+            btn.textContent = typeof t === "function" ? t("breakfast_added_btn") : "Añadido ✓";
+            btn.style.backgroundColor = "#4CAF50";
+            btn.style.color = "white";
+
+            setTimeout(() => {
+                showingAddedState = false;
+                btn.textContent = typeof t === "function" ? t("breakfast_add_btn") : "Añadir al Carrito";
+                btn.style.backgroundColor = "var(--amarillo)";
+                btn.style.color = "var(--texto-oscuro)";
+                verificarDetalleEnCarrito();
+            }, 1500);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            actualizarContadorCarrito();
+            verificarDetalleEnCarrito();
+            limpiarSeleccion();
+            document.querySelectorAll(".extras-list input[type=checkbox]").forEach(checkbox => {
+                checkbox.addEventListener('change', calcularPrecio);
+            });
+        });
+
+        document.addEventListener('idiomaCambiado', () => {
+            verificarDetalleEnCarrito();
+            calcularPrecio();
+        });
+
+        window.addEventListener("storage", () => {
+            actualizarContadorCarrito();
+            verificarDetalleEnCarrito();
+        });
+    </script>
+</body>
+</html>
