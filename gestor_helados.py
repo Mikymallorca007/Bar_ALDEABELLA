@@ -175,16 +175,46 @@ class GestorHeladosApp:
         guardar_catalogo(self.datos)
         mensaje = self.entry_commit.get().strip() or "Actualizar helados"
         self.btn_git.config(state="disabled")
-        self.lbl_estado.config(text="Subiendo cambios a GitHub...")
+        self.lbl_estado.config(text="Sincronizando y subiendo a GitHub...")
+
+        creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+        def correr_git(args):
+            return subprocess.run(
+                ["git", *args],
+                cwd=RAIZ,
+                check=True,
+                capture_output=True,
+                text=True,
+                creationflags=creationflags,
+            )
 
         def tarea():
             try:
-                subprocess.run(["git", "add", "."], cwd=RAIZ, check=True, capture_output=True, text=True)
-                subprocess.run(["git", "commit", "-m", mensaje], cwd=RAIZ, check=True, capture_output=True, text=True)
-                subprocess.run(["git", "push"], cwd=RAIZ, check=True, capture_output=True, text=True)
+                correr_git(["add", "."])
+
+                hay_cambios = subprocess.run(
+                    ["git", "diff", "--cached", "--quiet"],
+                    cwd=RAIZ,
+                    creationflags=creationflags,
+                ).returncode != 0
+
+                if hay_cambios:
+                    correr_git(["commit", "-m", mensaje])
+
+                correr_git(["pull", "--rebase", "--autostash", "origin", "main"])
+                correr_git(["push", "-u", "origin", "main"])
                 self.root.after(0, lambda: self._fin_git(True, "Subido a GitHub correctamente."))
             except subprocess.CalledProcessError as e:
                 detalle = (e.stderr or e.stdout or str(e)).strip()
+                if "nothing to commit" in detalle.lower():
+                    try:
+                        correr_git(["pull", "--rebase", "--autostash", "origin", "main"])
+                        correr_git(["push", "-u", "origin", "main"])
+                        self.root.after(0, lambda: self._fin_git(True, "Todo al día y sincronizado con GitHub."))
+                        return
+                    except subprocess.CalledProcessError as e2:
+                        detalle = (e2.stderr or e2.stdout or str(e2)).strip()
                 self.root.after(0, lambda: self._fin_git(False, detalle))
 
         threading.Thread(target=tarea, daemon=True).start()
