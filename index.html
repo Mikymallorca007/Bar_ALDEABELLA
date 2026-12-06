@@ -135,7 +135,7 @@
     </footer>
 
     <!-- RESOLUCIÓN DINÁMICA DE RUTAS Y CONTADOR DEL CARRITO -->
-<script>
+    <script>
         function actualizarContadorCarrito() {
             const badge = document.getElementById('cart-count');
             if (!badge) return;
@@ -144,7 +144,12 @@
         }
 
         (function resolverRutasIndex() {
-            const prefix = "./";
+            const partes = decodeURIComponent(window.location.pathname).split("/").filter(Boolean);
+            partes.pop();
+
+            const idxRaiz = partes.findIndex(p => /^Bar_ALDEABELLA-main/i.test(p) && p !== "Bar_ALDEABELLA-main");
+            const nivelesSubir = idxRaiz >= 0 ? (partes.length - 1 - idxRaiz) : 0;
+            const prefix = nivelesSubir > 0 ? "../".repeat(nivelesSubir) : "./";
 
             window.RUTAS_APP = {
                 prefix,
