@@ -3,9 +3,9 @@ window.CATALOGO_COMIDAS = [
         "id": "bocadillo_atun",
         "nombre": "Bocadillo Atún",
         "categoria": "bocadillos",
-        "precio": 66.0,
+        "precio": 6.0,
         "imagen": "bocadillos/bocadillo_atun.jpg",
-        "sinStock": true
+        "sinStock": false
     },
     {
         "id": "bocadillo_bacon_ingles",
