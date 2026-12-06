@@ -27,7 +27,7 @@ window.CATALOGO_COMIDAS = [
         "id": "bocadillo_salchichas",
         "nombre": "Bocadillo Salchichas",
         "categoria": "bocadillos",
-        "precio": 6.0,
+        "precio": 66.0,
         "imagen": "bocadillos/bocadillo_salchichas.jpg",
         "sinStock": false
     },
