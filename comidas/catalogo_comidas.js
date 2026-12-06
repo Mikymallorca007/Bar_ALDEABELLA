@@ -3,7 +3,7 @@ window.CATALOGO_COMIDAS = [
         "id": "bocadillo_atun",
         "nombre": "Bocadillo Atún",
         "categoria": "bocadillos",
-        "precio": 6.0,
+        "precio": 66.0,
         "imagen": "bocadillos/bocadillo_atun.jpg",
         "sinStock": false
     },
