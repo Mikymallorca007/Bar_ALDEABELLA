@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestras Pizzas - Mi Negocio</title>
+    <link rel="stylesheet" data-site-css="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Estilo para el contador del carrito */
+        .cart-icon-wrapper { position: relative; display: inline-block; }
+        .cart-badge { 
+            position: absolute; 
+            top: -8px; 
+            right: -8px; 
+            background-color: #E60012; 
+            color: white; 
+            font-size: 0.7rem; 
+            font-weight: bold; 
+            width: 18px; 
+            height: 18px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+    </style>
+</head>
+<body data-page-title-key="pizzas_page_title" data-subfolder="pizzas">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <a data-site-link="index.html"><img data-site-img="img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
+                <button type="button" data-lang-btn="es" onclick="cambiarIdioma('es')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">ES</button>
+                <button type="button" data-lang-btn="en" onclick="cambiarIdioma('en')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">EN</button>
+            </div>
+            <a href="#"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline" data-i18n="nav_account">Mi Cuenta</a>
+            <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
+            
+            <!-- ICONO DEL CARRITO CON CONTADOR -->
+            <a data-site-link="carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+            
+            <a href="#"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN DE PIZZAS -->
+    <section class="menu-section" style="padding-top: 40px;">
+        <h2 data-i18n="pizza_heading">Nuestras Pizzas</h2>
+        <p class="subtitle" data-i18n="pizza_subtitle">Elige tu favorita y disfruta de un bocado delicioso.</p>
+        
+        <a data-site-link="index.html" style="display: inline-block; margin-bottom: 30px; color: #666; text-decoration: none;">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="pizza_back">Volver a la carta</span>
+        </a>
+
+        <div class="categories-grid" style="margin-top: 20px;">
+            
+            <!-- 1. Pizza Atún -->
+            <a data-item-link="pizza-atun.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-item-img="pizza-atun.jpg" alt="Pizza Atún" data-i18n-alt="pizza_tuna">
+                    <h3 data-i18n="pizza_tuna">Pizza Atún</h3>
+                </div>
+            </a>
+
+            <!-- 2. Pizza Bacon -->
+            <a data-item-link="pizza-bacon.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-item-img="pizza-bacon.jpg" alt="Pizza Bacon" data-i18n-alt="pizza_bacon">
+                    <h3 data-i18n="pizza_bacon">Pizza Bacon</h3>
+                </div>
+            </a>
+
+            <!-- 3. Pizza Boloñesa -->
+            <a data-item-link="pizza-boloñesa.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-item-img="pizza-boloñesa.jpg" alt="Pizza Boloñesa" data-i18n-alt="pizza_bolognese">
+                    <h3 data-i18n="pizza_bolognese">Pizza Boloñesa</h3>
+                </div>
+            </a>
+
+            <!-- 4. Pizza Margarita -->
+            <a data-item-link="pizza-margarita.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-item-img="pizza-margarita.jpg" alt="Pizza Margarita" data-i18n-alt="pizza_margherita">
+                    <h3 data-i18n="pizza_margherita">Pizza Margarita</h3>
+                </div>
+            </a>
+
+            <!-- 5. Pizza Pepperoni -->
+            <a data-item-link="pizza-pepperoni.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-item-img="pizza-pepperoni.jpg" alt="Pizza Pepperoni" data-i18n-alt="pizza_pepperoni">
+                    <h3 data-i18n="pizza_pepperoni">Pizza Pepperoni</h3>
+                </div>
+            </a>
+
+            <!-- 6. Pizza Pollo -->
+            <a data-item-link="pizza-pollo.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-item-img="pizza-pollo.jpg" alt="Pizza Pollo" data-i18n-alt="pizza_chicken">
+                    <h3 data-i18n="pizza_chicken">Pizza Pollo</h3>
+                </div>
+            </a>
+
+            <!-- 7. Pizza Pollo y Piña -->
+            <a data-item-link="pizza-pollo-piña.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-item-img="pizza-pollo-piña.jpg" alt="Pizza Pollo y Piña" data-i18n-alt="pizza_chicken_pineapple">
+                    <h3 data-i18n="pizza_chicken_pineapple">Pizza Pollo y Piña</h3>
+                </div>
+            </a>
+
+            <!-- 8. Pizza York -->
+            <a data-item-link="pizza-york.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-item-img="pizza-york.jpg" alt="Pizza York" data-i18n-alt="pizza_ham">
+                    <h3 data-i18n="pizza_ham">Pizza York</h3>
+                </div>
+            </a>
+
+            <!-- 9. Pizza York y Piña -->
+            <a data-item-link="pizza-york-piña.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img data-item-img="pizza-york-piña.jpg" alt="Pizza York y Piña" data-i18n-alt="pizza_ham_pineapple">
+                    <h3 data-i18n="pizza_ham_pineapple">Pizza York y Piña</h3>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">© 2026 Mi Negocio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- RESOLUCIÓN DINÁMICA DE RUTAS Y CONTADOR DEL CARRITO -->
+    <script>
+        (function resolverRutasCategoria() {
+            const partes = decodeURIComponent(window.location.pathname).split("/").filter(Boolean);
+            partes.pop(); // quitamos "pizzas.html"
+
+            const idxRaiz = partes.findIndex(p => /^Bar_ALDEABELLA-main/i.test(p) && p !== "Bar_ALDEABELLA-main");
+            const nivelesSubir = idxRaiz >= 0 ? (partes.length - 1 - idxRaiz) : 1;
+            const prefix = nivelesSubir > 0 ? "../".repeat(nivelesSubir) : "./";
+            const subcarpeta = document.body.getAttribute("data-subfolder") || "";
+
+            window.RUTAS_APP = {
+                prefix,
+                resolver(rutaRelativa) {
+                    return this.prefix + String(rutaRelativa || "").replace(/^\/+/, "");
+                }
+            };
+
+            document.querySelectorAll("[data-site-css]").forEach(el => {
+                el.href = window.RUTAS_APP.resolver(el.getAttribute("data-site-css"));
+            });
+            document.querySelectorAll("[data-site-link]").forEach(el => {
+                el.href = window.RUTAS_APP.resolver(el.getAttribute("data-site-link"));
+            });
+            document.querySelectorAll("[data-site-img]").forEach(el => {
+                el.src = window.RUTAS_APP.resolver(el.getAttribute("data-site-img"));
+            });
+
+            document.querySelectorAll("[data-item-link]").forEach(el => {
+                const file = el.getAttribute("data-item-link");
+                el.href = subcarpeta ? `${subcarpeta}/${file}` : file;
+            });
+            document.querySelectorAll("[data-item-img]").forEach(el => {
+                const file = el.getAttribute("data-item-img");
+                el.src = subcarpeta ? `${subcarpeta}/${file}` : file;
+            });
+
+            const langScript = document.createElement("script");
+            langScript.src = window.RUTAS_APP.resolver("idioma.js");
+            document.body.appendChild(langScript);
+        })();
+
+        function actualizarContadorCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            document.getElementById('cart-count').textContent = carrito.length;
+        }
+        document.addEventListener('DOMContentLoaded', actualizarContadorCarrito);
+    </script>
+</body>
+</html>

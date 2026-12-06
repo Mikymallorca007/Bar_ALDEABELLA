@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bocadillos - Mi Negocio</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .cart-icon-wrapper { position: relative; display: inline-block; }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #E60012;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body data-page-title-key="bocadillos_menu_page_title">
+
+    <!-- HEADER / BARRA DE NAVEGACIÓN -->
+    <header class="header">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/tu-logo.png" alt="Logo Mi Negocio" data-i18n-alt="logo_alt" height="40"></a>
+        </div>
+        <nav class="nav-icons">
+            <div class="lang-switcher" style="display: inline-flex; gap: 4px; align-items: center;">
+                <button type="button" data-lang-btn="es" onclick="cambiarIdioma('es')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">ES</button>
+                <button type="button" data-lang-btn="en" onclick="cambiarIdioma('en')" style="background: none; border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; color: inherit;">EN</button>
+            </div>
+            <a href="#"><i class="fa-solid fa-location-dot"></i></a>
+            <a href="#" class="btn-outline" data-i18n="nav_account">Mi Cuenta</a>
+            <a href="#" class="btn-yellow" data-i18n="nav_delivery">A DOMICILIO</a>
+
+            <!-- ICONO DEL CARRITO CON CONTADOR -->
+            <a href="../carrito.html" title="Ver Carrito" data-i18n-title="nav_cart_title" class="cart-icon-wrapper" style="font-size: 1.3rem; color: var(--texto-oscuro); text-decoration: none;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+
+            <a href="#"><i class="fa-solid fa-bars"></i></a>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN DE BOCADILLOS -->
+    <section class="menu-section" style="padding-top: 40px;">
+        <h2 data-i18n="bocadillos_menu_heading">Bocadillos</h2>
+        <p class="subtitle" data-i18n="bocadillos_menu_subtitle">Elige tu bocadillo favorito y personalízalo a tu gusto.</p>
+
+        <a href="../categorias/cat_comidas.html" style="display: inline-block; margin-bottom: 30px; color: #666; text-decoration: none;">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="bocadillos_menu_back">Volver</span>
+        </a>
+
+        <div class="categories-grid" style="margin-top: 20px;">
+
+            <!-- 1. Bocadillo York/Queso -->
+            <a href="bocadillos/bocadillo_yorkqueso.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="bocadillos/bocadillo_yorkqueso.jpg" alt="Bocadillo York/Queso" data-i18n-alt="bocadillo_yorkqueso_name">
+                    <h3 data-i18n="bocadillo_yorkqueso_name">Bocadillo York/Queso</h3>
+                </div>
+            </a>
+
+            <!-- 2. Bocadillo Bacon Inglés -->
+            <a href="bocadillos/bocadillo_bacon_ingles.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="bocadillos/bocadillo_bacon_ingles.jpg" alt="Bocadillo Bacon Inglés" data-i18n-alt="bocadillo_bacon_name">
+                    <h3 data-i18n="bocadillo_bacon_name">Bocadillo Bacon Inglés</h3>
+                </div>
+            </a>
+
+            <!-- 3. Bocadillo Salchichas -->
+            <a href="bocadillos/bocadillo_salchichas.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="bocadillos/bocadillo_salchichas.jpg" alt="Bocadillo Salchichas" data-i18n-alt="bocadillo_sausages_name">
+                    <h3 data-i18n="bocadillo_sausages_name">Bocadillo Salchichas</h3>
+                </div>
+            </a>
+
+            <!-- 4. Bocadillo Pollo -->
+            <a href="bocadillos/bocadillo_pollo.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="bocadillos/bocadillo_pollo.jpg" alt="Bocadillo Pollo" data-i18n-alt="bocadillo_chicken_name">
+                    <h3 data-i18n="bocadillo_chicken_name">Bocadillo Pollo</h3>
+                </div>
+            </a>
+
+            <!-- 5. Bocadillo Atún -->
+            <a href="bocadillos/bocadillo_atun.html" style="text-decoration: none; color: inherit;">
+                <div class="category-card">
+                    <img src="bocadillos/bocadillo_atun.jpg" alt="Bocadillo Atún" data-i18n-alt="bocadillo_tuna_name">
+                    <h3 data-i18n="bocadillo_tuna_name">Bocadillo Atún</h3>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">© 2026 BAR ALDEA BELLA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../idioma.js"></script>
+    <script>
+        function actualizarContadorCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('Carrito')) || [];
+            document.getElementById('cart-count').textContent = carrito.length;
+        }
+        document.addEventListener('DOMContentLoaded', actualizarContadorCarrito);
+    </script>
+</body>
+</html>
