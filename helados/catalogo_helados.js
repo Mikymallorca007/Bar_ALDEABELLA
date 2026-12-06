@@ -18,7 +18,7 @@ window.CATALOGO_HELADOS = [
         "nombre": "Calippo Lima",
         "precio": 2.0,
         "imagen": "Calippo Lima.png",
-        "sinStock": false
+        "sinStock": true
     },
     {
         "id": "ben_jerry_cookie_dough",
