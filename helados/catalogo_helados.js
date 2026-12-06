@@ -2,7 +2,7 @@ window.CATALOGO_HELADOS = [
     {
         "id": "calippo_cola",
         "nombre": "Calippo Cola",
-        "precio": 2.2,
+        "precio": 2.8,
         "imagen": "Calippo Cola.jpg",
         "sinStock": false
     },
